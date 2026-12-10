@@ -1,0 +1,1 @@
+# Blender 侧脚本在 Blender 5.0.0 自带 Python 里跑；本文件只约束仓库侧校验脚本
