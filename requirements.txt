@@ -1,1 +1,4 @@
 # Blender 侧脚本在 Blender 5.0.0 自带 Python 里跑；本文件只约束仓库侧校验脚本
+# 安装：python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+pytest==9.2.0
+Pillow==13.0.0

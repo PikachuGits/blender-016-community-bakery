@@ -4,7 +4,8 @@
 
 ## 订单要点
 
-- 任务号：3468；状态 `bidding`；预算 $30.00；当前 3 家竞价；deadline 未设置
+- 任务号：3468；状态 `in_progress`（2026-12-11T12:11:45+08:00 中标，assignment_source=jev_decision）；预算 $30.00，托管已到账
+- 交付截止：2026-12-14T12:11:45+08:00（平台 assignment_deadline 为 UTC 2026-12-14T04:11:45，72 小时窗口）
 - 场景：室内 · 餐饮零售：社区面包店
 - 必须做出：面包陈列柜与各式面包、靠墙货架、收银台、烤盘车、橱窗
 - 状态：正常使用、维护良好（可有少量生活痕迹）；光线：白天自然光
@@ -17,9 +18,6 @@
 
 3468-100-016/
 ├── prompt.md          # 初始任务 Prompt：做首版时原样发给模型的输入
-├── prompt.md          # 初始任务 Prompt：做首版时原样发给模型的输入
-├── prompt.md          # 初始任务 Prompt：做首版时原样发给模型的输入
-├── prompt.md          # 初始任务 Prompt：做首版时原样发给模型的输入
 ├── references/        # 随包交付的真实场景参考图 + 来源授权清单（README.md）
 ├── tests/             # 仓库侧校验脚本（pytest，testpaths 指向这里）
 ├── pyproject.toml
@@ -31,13 +29,18 @@
 ├── order.json         # 2026-12-10 API 原始字段快照
 ├── references-sources-full.md   # 8 单完整来源授权总表
 ├── rubric.json        # 评分标准（六维权重合计 100，逐项五档锚点），打包时复制到包根目录
-└── rubric-freeze.json # rubric.json 的 SHA-256 与记录时间
+├── rubric-freeze.json # rubric.json 的 SHA-256 与记录时间
+├── freeze.json        # prompt.md / rubric.json 的冻结记录与时序检查
+├── SHA256SUMS         # 冻结时刻的 prompt.md / rubric.json 哈希
+└── run-config.json    # 基线所用模型（与 Codex 配置一致）
 ```
 
 ## 当前状态
 
-- `prompt.md` 与 `rubric.json` 已按订单要求写好（Rubric 在同级 `3468-100-016-internal/` 里，做首版时不要给模型看）。
-- `solution.py`、`result.blend`、`renders/`、`comparison/`、`metadata.json`、`qc.json` 还没做，一件都没提交。
+- `prompt.md` 定稿于 2026-12-10T18:13:03+08:00（sha256 `5a874340…`）；`rubric.json` 冻结于同一时刻（sha256 `ce32d959…`，与 `rubric-freeze.json` 对得上）。
+- `freeze.json` + `SHA256SUMS` 已生成；基线未跑，两条时序检查按预期为未通过（与 3449、3437 冻结时相同）。
+- 仓库侧 `.venv` 已建（Python 3.14.7，pytest、Pillow）。
+- 基线未跑：`solution.py`、`result.blend`、`execution.log`、`renders/`、`baseline/`、`code_snapshots/`、`user_prompt_rounds.jsonl` 都还没有。
 - 打包时包根目录名要用 `ch_blender_3468`，整包 AES-256 加密、按 1.9 GB 分卷。
 
 ## 参考图
