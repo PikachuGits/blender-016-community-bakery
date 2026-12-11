@@ -41,7 +41,7 @@
 - 基线已冻结于 2026-12-11T13:22:55+08:00：`baseline/`（solution.py、result.blend、execution.log、三张渲染）与 `code_snapshots/before_user_prompt_001/` 同步生成，哈希见 `baseline/baseline_meta.json`。
 - 首版规模：2642 objects / 53 materials，CPU 渲染，三张 3840×2160，脚本一次跑通 exit 0（用时 695 s）。
 - `freeze.json` 的三项时序检查（rubric 早于基线、基线不晚于首快照、prompt 早于基线）已全部通过。
-- 第 1 轮尚未记账：第一轮指导发出后执行 `scripts/round.py 3468-100-016 sent --prompt <指导原文>`。
+- 第 1 轮已记账：快照 2026-12-11T13:22:55+08:00 → 指导 2026-12-11T13:41:12+08:00；修改后重渲完成（12 分 10 秒，exit 0），第 2 轮快照 `before_user_prompt_002` 于 14:06:18 拍好，等第二轮指导。
 - 仓库侧 `.venv` 已建（Python 3.14.7，pytest、Pillow）。
 - 打包时包根目录名要用 `ch_blender_3468`，整包 AES-256 加密、按 1.9 GB 分卷。
 
