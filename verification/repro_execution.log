@@ -1,0 +1,21 @@
+Blender 5.0.0 | build_hash a37564c4df7a | build_platform Darwin
+Command /Applications/Blender-5.0.0/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 --python solution.py
+/private/tmp/3468-verify-final/solution.py:71: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/private/tmp/3468-verify-final/solution.py:1471: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  haze=bpy.data.materials.new('Distant daylight haze');haze.use_nodes=True
+/private/tmp/3468-verify-final/solution.py:1504: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world=bpy.data.worlds.new('Open morning sky');world.use_nodes=True
+Built 4690 objects, 92 materials. Device: CPU
+Mesh faces (base geometry, per scene object): 3109339
+Info: Saved as "result.blend"
+Rendering main ...
+04:03.668  render           | Saved: '/private/tmp/3468-verify-final/renders/main.png'
+Rendering structure ...
+08:10.445  render           | Saved: '/private/tmp/3468-verify-final/renders/structure.png'
+Rendering detail ...
+13:19.786  render           | Saved: '/private/tmp/3468-verify-final/renders/detail.png'
+Completed in 799.40 seconds. Script exit code 0.
+Blender 5.0.0 (hash a37564c4df7a built 2025-11-18 10:00:50)
+
+Blender quit

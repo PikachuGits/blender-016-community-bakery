@@ -1,0 +1,399 @@
+{
+  "sample_id": "ch_blender_3468",
+  "checked_at": "2026-12-11T17:20:00+08:00",
+  "automatic_checks": [
+    {
+      "id": "prompt_freeze",
+      "status": "pass",
+      "detail": "prompt.md sha256 5a874340…；内容未改"
+    },
+    {
+      "id": "rubric_freeze",
+      "status": "pass",
+      "detail": "rubric.json v1.1 sha256 ce32d959…；权重合计 100；14 个关键项"
+    },
+    {
+      "id": "baseline_freeze",
+      "status": "pass",
+      "detail": "2026-12-11T13:22:55+08:00 冻结；6 个文件哈希与 baseline_meta.json 全部一致"
+    },
+    {
+      "id": "rounds_snapshots",
+      "status": "pass",
+      "detail": "6 轮 next/sent 记录齐全；6 个快照目录各 6 文件；快照时间均早于对应指导时间"
+    },
+    {
+      "id": "final_files",
+      "status": "pass",
+      "detail": "solution.py / result.blend / execution.log / renders 三张齐全"
+    },
+    {
+      "id": "renders_4k",
+      "status": "pass",
+      "detail": "3840×2160、RGB、PNG；48 samples；三张均由 result.blend 渲染"
+    },
+    {
+      "id": "blender_version",
+      "status": "pass",
+      "detail": "Blender 5.0.0 build 2025-11-18 10:00:50 hash a37564c4df7a"
+    },
+    {
+      "id": "engine",
+      "status": "pass",
+      "detail": "CYCLES / CPU / 48 samples / denoise"
+    },
+    {
+      "id": "cameras",
+      "status": "pass",
+      "detail": "24 / 24 / 53 mm；三台相机均无 shift"
+    },
+    {
+      "id": "hierarchy",
+      "status": "pass",
+      "detail": "4620/4690 个对象有父级；104 个空物体；8 个集合；4690 个对象名均带 3 位编号"
+    },
+    {
+      "id": "instancing",
+      "status": "pass",
+      "detail": "234 个共享网格数据块；2576 个关联对象；重复构件未全部独立复制"
+    },
+    {
+      "id": "exposure",
+      "status": "pass",
+      "detail": "exposure 0；AgX - Medium High Contrast"
+    },
+    {
+      "id": "units",
+      "status": "pass",
+      "detail": "METRIC；scale_length 1.0"
+    },
+    {
+      "id": "negative_scale",
+      "status": "pass",
+      "detail": "0 个负缩放对象"
+    },
+    {
+      "id": "animation",
+      "status": "pass",
+      "detail": "0 个 actions；0 个动画对象"
+    },
+    {
+      "id": "image_textures",
+      "status": "pass",
+      "detail": "0 张图片；0 个 TEX_IMAGE 节点；World 仅 Background 颜色"
+    },
+    {
+      "id": "code_external_deps",
+      "status": "pass",
+      "detail": "无 open_mainfile / 成品导入 / 网络下载 / 绝对路径；仅相对 assets/xits-math.otf"
+    },
+    {
+      "id": "code_seed",
+      "status": "pass",
+      "detail": "random.seed(3468)；确定性场景搭建"
+    },
+    {
+      "id": "execution_log",
+      "status": "pass",
+      "detail": "exit 0；797 s；三次 render 均保存；日志含 4690 objects / 92 built materials"
+    },
+    {
+      "id": "repro_run",
+      "status": "pass",
+      "detail": "独立目录空场景复跑 exit 0；对象/父级/变换/材质/相机签名 SHA-256 95f5aff… 与交付工程完全一致"
+    },
+    {
+      "id": "baseline_integrity",
+      "status": "pass",
+      "detail": "baseline/ 6 文件哈希与 baseline_meta.json 一致"
+    },
+    {
+      "id": "snapshot_integrity",
+      "status": "pass",
+      "detail": "6 个快照的 36 个文件哈希与各自 snapshot_meta.json 一致"
+    },
+    {
+      "id": "package_root",
+      "status": "pass",
+      "detail": "包根目录 ch_blender_3468；根目录无多余散落文件"
+    },
+    {
+      "id": "file_hashes",
+      "status": "pass",
+      "detail": "metadata.json 记录 101 个文件哈希；FINAL_SHA256SUMS 覆盖包内全部文件（除自身）"
+    },
+    {
+      "id": "encryption",
+      "status": "pass",
+      "detail": "7z AES-256 + -mhe=on；错误密码 exit 2；正确密码解出 104 个文件，根目录 ch_blender_3468"
+    },
+    {
+      "id": "volume_size",
+      "status": "pass",
+      "detail": "单卷约 435 MiB，远小于 1.9 GB 上限"
+    }
+  ],
+  "issues": [
+    {
+      "id": "minor-01",
+      "severity": "minor",
+      "area": "materials",
+      "detail": "MR-03 75 分：地面磨损/脚印仍偏少，陈列柜前的地面略干净；已有碎屑与浅色磨痕。"
+    },
+    {
+      "id": "minor-02",
+      "severity": "minor",
+      "area": "layout_composition",
+      "detail": "LC-04 75 分：靠墙货架最左端与画面边缘的衔接略紧，最左侧价签可读性一般。"
+    },
+    {
+      "id": "minor-03",
+      "severity": "minor",
+      "area": "geometry_materials",
+      "detail": "GM-01 75 分：纸袋折痕/褶皱仍偏少，牛皮纸的软塌感可再加强。"
+    },
+    {
+      "id": "minor-04",
+      "severity": "minor",
+      "area": "geometry_materials",
+      "detail": "GM-02 75 分：植物叶片厚度与叶脉在近景仍略平，远看已可接受。"
+    },
+    {
+      "id": "minor-05",
+      "severity": "minor",
+      "area": "materials",
+      "detail": "MR-01 75 分：个别面包切面气孔仍偏规则，乡村面包的不规则大孔可再强化。"
+    },
+    {
+      "id": "risk-01",
+      "severity": "note",
+      "area": "dimensions",
+      "detail": "材质维度 83.33%，比 80% 阈值高 3.33 个百分点；若评审更严格，MR-03/MR-01 是首先被压分的项。"
+    },
+    {
+      "id": "risk-02",
+      "severity": "note",
+      "area": "guidance",
+      "detail": "第 6 轮为转述的窗外细化指令，未计入 5 条有效专家指导；有效指导按 R1–R5 计，最终版包含 R6 修改。"
+    },
+    {
+      "id": "risk-03",
+      "severity": "note",
+      "area": "textureless",
+      "detail": "全场景无图片贴图，靠几何与程序材质；4K 近景下少数表面仍偏“干净”，但满足写实数据对几何/材质/光照的核心要求。"
+    }
+  ],
+  "effective_guidance": [
+    {
+      "round_id": 1,
+      "snapshot": "code_snapshots/before_user_prompt_001",
+      "prompt_at": "2026-12-11T13:41:12+08:00",
+      "prompt_file": "guidance/round_001.md",
+      "issue": "首版阴影弱、光源方向不清；地板/墙砖/木作/玻璃/金属无接缝与粗糙度差异；面包与托盘接触发假；面包同质化。",
+      "change": "补主光/补光与接触阴影；按材质拆接缝和粗糙度；面包底部压扁、托盘接触阴影；面包分组与大小变化。",
+      "before": [
+        "code_snapshots/before_user_prompt_001/renders/main.png",
+        "code_snapshots/before_user_prompt_001/renders/detail.png"
+      ],
+      "after": [
+        "code_snapshots/before_user_prompt_002/renders/main.png",
+        "code_snapshots/before_user_prompt_002/renders/detail.png"
+      ],
+      "criteria": [
+        "LC-01",
+        "LC-03",
+        "MR-01",
+        "MR-02",
+        "GM-01",
+        "GM-05",
+        "RF-05"
+      ]
+    },
+    {
+      "round_id": 2,
+      "snapshot": "code_snapshots/before_user_prompt_002",
+      "prompt_at": "2026-12-11T14:18:15+08:00",
+      "prompt_file": "guidance/round_002.md",
+      "issue": "所有面包纹理一样、缺少酥软感；全部放在烤盘上；裂口像刀切；类型不够多样。",
+      "change": "按面包类型拆分表皮/切面/裂口；增加可颂、法棍、吐司、黑麦等；把部分面包移到陈列柜/货架；裂口改断茬。",
+      "before": [
+        "code_snapshots/before_user_prompt_002/renders/detail.png",
+        "code_snapshots/before_user_prompt_002/renders/main.png"
+      ],
+      "after": [
+        "code_snapshots/before_user_prompt_003/renders/detail.png",
+        "code_snapshots/before_user_prompt_003/renders/main.png"
+      ],
+      "criteria": [
+        "RF-05",
+        "MR-01",
+        "MR-05",
+        "GM-05"
+      ]
+    },
+    {
+      "round_id": 3,
+      "snapshot": "code_snapshots/before_user_prompt_003",
+      "prompt_at": "2026-12-11T14:48:41+08:00",
+      "prompt_file": "guidance/round_003.md",
+      "issue": "面包仍像工业复制品；硬壳/软式/起酥的差异不明显；摆放和碎屑不自然。",
+      "change": "按硬壳、软式、起酥三类重做表面；增加切开的乡村面包与碎屑；调整陈列密度与朝向；增加价签。",
+      "before": [
+        "code_snapshots/before_user_prompt_003/renders/detail.png",
+        "code_snapshots/before_user_prompt_003/renders/main.png"
+      ],
+      "after": [
+        "code_snapshots/before_user_prompt_004/renders/detail.png",
+        "code_snapshots/before_user_prompt_004/renders/main.png"
+      ],
+      "criteria": [
+        "RF-05",
+        "MR-01",
+        "MR-03",
+        "GM-05"
+      ]
+    },
+    {
+      "round_id": 4,
+      "snapshot": "code_snapshots/before_user_prompt_004",
+      "prompt_at": "2026-12-11T15:17:08+08:00",
+      "prompt_file": "guidance/round_004.md",
+      "issue": "纸袋 Alderfold 标签镜像；纸袋像塑料壳；小票太直；花瓶与植物纸片感；收银机穿模。",
+      "change": "修正标签方向与可读性；牛皮纸材质与折痕；小票自然拱起；花瓶/叶片补厚度；收银机改一体式 POS。",
+      "before": [
+        "code_snapshots/before_user_prompt_004/renders/main.png",
+        "code_snapshots/before_user_prompt_004/renders/detail.png"
+      ],
+      "after": [
+        "code_snapshots/before_user_prompt_005/renders/main.png",
+        "code_snapshots/before_user_prompt_005/renders/detail.png"
+      ],
+      "criteria": [
+        "RF-03",
+        "MR-01",
+        "MR-04",
+        "GM-01",
+        "GM-03",
+        "LC-04"
+      ]
+    },
+    {
+      "round_id": 5,
+      "snapshot": "code_snapshots/before_user_prompt_005",
+      "prompt_at": "2026-12-11T15:47:20+08:00",
+      "prompt_file": "guidance/round_005.md",
+      "issue": "模型面数太少；吐司/切面气孔像纸板；收银机缺钱箱/键盘/显示器三层；纸盒有涂层感。",
+      "change": "面数 1,179,164 → 2,739,519（2.32×）；吐司细密孔、乡村面包不规则大孔；收银机三层结构；纸盒改无涂层牛皮纸。",
+      "before": [
+        "code_snapshots/before_user_prompt_005/renders/detail.png",
+        "code_snapshots/before_user_prompt_005/renders/main.png"
+      ],
+      "after": [
+        "code_snapshots/before_user_prompt_006/renders/detail.png",
+        "code_snapshots/before_user_prompt_006/renders/main.png"
+      ],
+      "criteria": [
+        "GM-02",
+        "GM-05",
+        "MR-01",
+        "MR-04",
+        "EE-02"
+      ]
+    }
+  ],
+  "additional_polish": {
+    "round_id": 6,
+    "snapshot": "code_snapshots/before_user_prompt_006",
+    "prompt_at": "2026-12-11T16:34:09+08:00",
+    "prompt_file": "guidance/round_006.md",
+    "counted": false,
+    "reason": "用户在讨论后转述的窗外细化指令；按“模型起草、专家只点确认不算专家指导”的口径，不计入 5 条有效专家指导。",
+    "change": "窗外街景/雨棚/路缘/树池/树枝实体化；招牌改白色乙烯字；窗外亮度与室内一致。",
+    "before": [
+      "code_snapshots/before_user_prompt_006/renders/main.png",
+      "code_snapshots/before_user_prompt_006/renders/structure.png"
+    ],
+    "after": [
+      "renders/main.png",
+      "renders/structure.png"
+    ],
+    "criteria": [
+      "LC-03",
+      "LC-07",
+      "MR-02",
+      "MR-05",
+      "RF-02"
+    ]
+  },
+  "final_quality_status": {
+    "status": "pass_self_check",
+    "baseline_total": 74.0,
+    "final_total": 93.0,
+    "delta": 19.0,
+    "dimensions": {
+      "requirements_fit": {
+        "name": "需求符合度",
+        "weight": 22,
+        "baseline_pct": 75.0,
+        "final_pct": 97.73
+      },
+      "geometry_modeling": {
+        "name": "几何与建模质量",
+        "weight": 18,
+        "baseline_pct": 72.22,
+        "final_pct": 86.11
+      },
+      "materials_realism": {
+        "name": "材质与视觉真实感",
+        "weight": 18,
+        "baseline_pct": 48.61,
+        "final_pct": 83.33
+      },
+      "lighting_composition": {
+        "name": "灯光构图与完成度",
+        "weight": 22,
+        "baseline_pct": 73.86,
+        "final_pct": 97.73
+      },
+      "engineering_editability": {
+        "name": "工程与可编辑性",
+        "weight": 10,
+        "baseline_pct": 100.0,
+        "final_pct": 100.0
+      },
+      "code_reproducibility": {
+        "name": "代码与可复现性",
+        "weight": 10,
+        "baseline_pct": 95.0,
+        "final_pct": 95.0
+      }
+    },
+    "critical_items_total": 14,
+    "critical_items_pass": 14,
+    "thresholds": {
+      "final_total_min": 85,
+      "final_total": 93.0,
+      "final_total_pass": true,
+      "dimension_min_fraction": 0.8,
+      "dimension_pass": true,
+      "baseline_to_final_delta_min": 15,
+      "delta": 19.0,
+      "delta_pass": true,
+      "all_critical_items_must_pass": true,
+      "critical_pass": true
+    },
+    "note": "自评；评分口径与 rubric v1.1 一致；最终图与最终工程同版。"
+  },
+  "packaging": {
+    "status": "pass",
+    "archive": "ch_blender_3468.7z",
+    "format": "7z / LZMA2 / AES-256 / 加密文件名（-mhe=on）",
+    "volume_count": 1,
+    "archive_size_mb": 436,
+    "volume_limit": "< 1.9 GB/卷",
+    "password_delivery": "age 公钥加密；正文只贴密文",
+    "extraction_test": "7zz x 成功：104 文件、根目录 ch_blender_3468、FINAL_SHA256SUMS 全部 OK；错误密码 exit 2",
+    "archive_sha256_note": "卷 SHA-256 见交付正文（包内文件无法自指）"
+  },
+  "metadata_sha256": "sha256:dabefff4c3eb825c8df8115821b2708a6366e5f3a4c999f9ab0b09aa241e778e"
+}

@@ -1,0 +1,5 @@
+xits-math.otf — XITS Math, from the locally installed SwiftMath mathFonts bundle.
+Project: https://github.com/aliftype/xits  (based on STIX).
+License: SIL Open Font License 1.1; see OFL.txt and the copyright metadata embedded in the font.
+Used for the original shop lettering and product labels. The other typeface is Blender's built-in Bfont.
+No photographic textures or downloaded assets are used.

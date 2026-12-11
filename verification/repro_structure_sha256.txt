@@ -1,0 +1,1 @@
+01d16996276f00d7c89fd9f4d8d975d85ad539a3634febd74728eab37087f753  verification/repro_renders/structure.png

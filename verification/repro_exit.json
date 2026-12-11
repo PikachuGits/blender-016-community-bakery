@@ -1,0 +1,49 @@
+{
+  "sample_id": "ch_blender_3468",
+  "command": "cd /tmp/3468-verify-final && /Applications/Blender-5.0.0/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 --python solution.py",
+  "cwd": "/tmp/3468-verify-final",
+  "exit_code": 0,
+  "script_exit_code": 0,
+  "wall_time_s": 799.4,
+  "wall_time_reported_s": 800.37,
+  "signature_sha256": "sha256:95f5affad0690f99ab46cec0fc57b1f68a28a17f2135f591bfacf515abb9d96f",
+  "delivered_signature_sha256": "sha256:95f5affad0690f99ab46cec0fc57b1f68a28a17f2135f591bfacf515abb9d96f",
+  "identical": true,
+  "counts": {
+    "objects": 4690,
+    "meshes": 3902,
+    "materials": 91,
+    "collections": 8
+  },
+  "renders": {
+    "main": {
+      "path": "verification/repro_renders/main.png",
+      "width": 3840,
+      "height": 2160,
+      "mode": "RGB",
+      "sha256": "sha256:74284f99a289eadbaf4d5106376147784d8952b4e757a31ad6cc182a359ffba0",
+      "size_bytes": 9130013
+    },
+    "structure": {
+      "path": "verification/repro_renders/structure.png",
+      "width": 3840,
+      "height": 2160,
+      "mode": "RGB",
+      "sha256": "sha256:01d16996276f00d7c89fd9f4d8d975d85ad539a3634febd74728eab37087f753",
+      "size_bytes": 9769850
+    },
+    "detail": {
+      "path": "verification/repro_renders/detail.png",
+      "width": 3840,
+      "height": 2160,
+      "mode": "RGB",
+      "sha256": "sha256:265a480c02619d0e5c7970896f5c135f52fa63f981933623fb2c179392011a18",
+      "size_bytes": 9413548
+    }
+  },
+  "result_blend_sha256": "sha256:7ba42b676dd70c3a8b3b99b030aa620c3079f3abd127117a471d66cf47fd5028",
+  "result_blend_size_bytes": 99788051,
+  "started_at": "2026-12-11T17:02:32+08:00",
+  "finished_at": "2026-12-11T17:16:32+08:00",
+  "note": "独立目录空场景复跑；未读取交付 result.blend；复跑生成的 result.blend 与交付 result.blend 的对象/父级/变换/材质/相机签名逐字相同。"
+}

@@ -1,0 +1,1 @@
+265a480c02619d0e5c7970896f5c135f52fa63f981933623fb2c179392011a18  verification/repro_renders/detail.png

@@ -1,0 +1,719 @@
+{
+  "rubric_sha256": "sha256:ce32d95980a458270c51f0b25ec2331484897ba591443064725f8a300054917b",
+  "rubric_sha256_at_review": "sha256:ce32d95980a458270c51f0b25ec2331484897ba591443064725f8a300054917b",
+  "rubric_version": "1.1",
+  "baseline_refs": [
+    "baseline/solution.py",
+    "baseline/result.blend",
+    "baseline/execution.log",
+    "baseline/renders/main.png",
+    "baseline/renders/structure.png",
+    "baseline/renders/detail.png"
+  ],
+  "final_refs": [
+    "solution.py",
+    "result.blend",
+    "execution.log",
+    "renders/main.png",
+    "renders/structure.png",
+    "renders/detail.png"
+  ],
+  "reviews": [
+    {
+      "review_type": "self",
+      "reviewer": "Doubao（字节跳动 AI 助手，自评）",
+      "reviewed_at": "2026-12-11T17:20:00+08:00",
+      "items": [
+        {
+          "criterion_id": "RF-01",
+          "dimension_id": "requirements_fit",
+          "weight": 8,
+          "critical": true,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "五项都在，但面包陈列以同质圆面包为主，陈列柜层次和价签偏简。",
+          "final_reason": "五项全部清楚：陈列柜与六类面包、靠墙货架、收银台、烤盘车、橱窗；尺度与摆放可信。",
+          "related_rounds": "R1/R2/R3/R5"
+        },
+        {
+          "criterion_id": "RF-02",
+          "dimension_id": "requirements_fit",
+          "weight": 5,
+          "critical": false,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "空间完整，但窗边吧台与陈列柜之间的通道偏挤，部分角落靠单一镜头成立。",
+          "final_reason": "三视角围合完整，入口/后门在工程中存在；通道、窗边吧台和收银区的关系成立。",
+          "related_rounds": "R1/R6"
+        },
+        {
+          "criterion_id": "RF-03",
+          "dimension_id": "requirements_fit",
+          "weight": 2,
+          "critical": true,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "无人物、无动画、无真实品牌；Alderfold 为自拟。",
+          "final_reason": "无人物、无动画、无真实品牌；Alderfold、GAT CRISPS 等均为自拟。",
+          "related_rounds": "R4"
+        },
+        {
+          "criterion_id": "RF-06",
+          "dimension_id": "requirements_fit",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 50,
+          "final_score": 75,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "表面几乎全新，缺少订单允许的少量使用痕迹。",
+          "final_reason": "托盘与可颂周围有碎屑，纸袋有折痕，木作有轻微色差；地面仍偏干净，但整体符合维护良好。",
+          "related_rounds": "R3/R4/R6"
+        },
+        {
+          "criterion_id": "RF-04",
+          "dimension_id": "requirements_fit",
+          "weight": 3,
+          "critical": true,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "陈列柜、收银台、货架、橱窗关系基本成立；收银台与陈列柜的衔接偏生硬。",
+          "final_reason": "陈列柜位于顾客/店员之间，收银台紧邻，货架沿墙，烤盘车不挡通道，窗边吧台留出通行。",
+          "related_rounds": "R4/R5"
+        },
+        {
+          "criterion_id": "RF-05",
+          "dimension_id": "requirements_fit",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "有乡村面包、法棍、黑麦等 4 种左右，形态偏同质。",
+          "final_reason": "乡村面包、法棍、吐司、牛奶卷、黑麦、可颂等 6 种以上；价签可读。",
+          "related_rounds": "R2/R3/R5"
+        },
+        {
+          "criterion_id": "GM-01",
+          "dimension_id": "geometry_modeling",
+          "weight": 6,
+          "critical": true,
+          "baseline_score": 50,
+          "final_score": 75,
+          "evidence": [
+            {
+              "path": "baseline/result.blend",
+              "locator": "基线工程"
+            },
+            {
+              "path": "result.blend",
+              "locator": "最终工程"
+            }
+          ],
+          "baseline_reason": "整体接触成立，但收银台显示器与台面的支撑偏薄，个别面包与层板有轻微悬浮感。",
+          "final_reason": "面包贴板、烤盘车轮落地、陈列柜与货架落地；近景未见明显穿插，仅个别接触边略硬。",
+          "related_rounds": "R1/R4/R5"
+        },
+        {
+          "criterion_id": "GM-02",
+          "dimension_id": "geometry_modeling",
+          "weight": 4,
+          "critical": true,
+          "baseline_score": 75,
+          "final_score": 75,
+          "evidence": [
+            {
+              "path": "baseline/result.blend",
+              "locator": "基线工程"
+            },
+            {
+              "path": "result.blend",
+              "locator": "最终工程"
+            }
+          ],
+          "baseline_reason": "无可见破面/黑面；部分叶片与纸袋为单面片，近看略薄。",
+          "final_reason": "关键网格无可见破面或翻转法线；叶片与纸袋仍以薄片/单面为主，属于可控简化。",
+          "related_rounds": "R1/R5"
+        },
+        {
+          "criterion_id": "GM-03",
+          "dimension_id": "geometry_modeling",
+          "weight": 4,
+          "critical": true,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/result.blend",
+              "locator": "基线工程"
+            },
+            {
+              "path": "result.blend",
+              "locator": "最终工程"
+            }
+          ],
+          "baseline_reason": "关键结构独立成件，8 个集合，命名可读。",
+          "final_reason": "4690 个对象、8 个集合；陈列柜、面包、货架、收银台、烤盘车、橱窗均可单独选中。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "GM-04",
+          "dimension_id": "geometry_modeling",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/result.blend",
+              "locator": "基线工程"
+            },
+            {
+              "path": "result.blend",
+              "locator": "最终工程"
+            }
+          ],
+          "baseline_reason": "米制单位，主要尺度接近；陈列柜与货架高度略粗。",
+          "final_reason": "米制单位；陈列柜台面约 0.9 m、货架约 1.8–2 m、单个面包在 0.08–0.4 m 内。",
+          "related_rounds": "R5"
+        },
+        {
+          "criterion_id": "GM-05",
+          "dimension_id": "geometry_modeling",
+          "weight": 2,
+          "critical": true,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/result.blend",
+              "locator": "基线工程"
+            },
+            {
+              "path": "result.blend",
+              "locator": "最终工程"
+            }
+          ],
+          "baseline_reason": "陈列柜有柜体/层板/玻璃/价签，但玻璃和层板偏简；烤盘车轮子落地。",
+          "final_reason": "柜体、层板、玻璃、价签齐全；面包贴板；烤盘车多层、轮子落地；收银台有台面厚度和柜体。",
+          "related_rounds": "R1/R5"
+        },
+        {
+          "criterion_id": "MR-01",
+          "dimension_id": "materials_realism",
+          "weight": 5,
+          "critical": false,
+          "baseline_score": 50,
+          "final_score": 75,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "面包像统一材质，玻璃几乎不可见，木/石/金属层次偏平。",
+          "final_reason": "木、石、黄铜、玻璃、牛皮纸、面包的粗糙度/反射可区分；玻璃有厚度和边缘色，面包仍略偏陶土。",
+          "related_rounds": "R1/R2/R3/R4/R5/R6"
+        },
+        {
+          "criterion_id": "MR-02",
+          "dimension_id": "materials_realism",
+          "weight": 4,
+          "critical": false,
+          "baseline_score": 50,
+          "final_score": 75,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "地面/墙面以大面积纯色和简单分缝为主，顶面几乎空白。",
+          "final_reason": "地砖有分缝与轻微色差，墙砖有釉面/缝深，顶面有梁和涂料；顶面仍偏干净。",
+          "related_rounds": "R1/R6"
+        },
+        {
+          "criterion_id": "MR-03",
+          "dimension_id": "materials_realism",
+          "weight": 3,
+          "critical": false,
+          "baseline_score": 25,
+          "final_score": 75,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "表面全新，几乎没有使用痕迹。",
+          "final_reason": "可颂/托盘有碎屑，纸袋有折痕，木作有轻微色差；地面磨损仍少。",
+          "related_rounds": "R3/R4"
+        },
+        {
+          "criterion_id": "MR-04",
+          "dimension_id": "materials_realism",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "程序纹理为主，比例基本正确；部分木纹重复。",
+          "final_reason": "无图片贴图，木纹/砖缝/纸纹为程序纹理，比例方向正确；字体在 assets/ 并有许可。",
+          "related_rounds": "R4/R5"
+        },
+        {
+          "criterion_id": "MR-05",
+          "dimension_id": "materials_realism",
+          "weight": 4,
+          "critical": false,
+          "baseline_score": 50,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "陈列柜分层与货架位置大体对，但色调和收银区关系偏概念化。",
+          "final_reason": "陈列柜分层、货架、收银区关系与参考图一致；色调落在米白/深绿/黄铜范围。",
+          "related_rounds": "R1/R4/R6"
+        },
+        {
+          "criterion_id": "LC-01",
+          "dimension_id": "lighting_composition",
+          "weight": 5,
+          "critical": true,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "主体可读，窗外偏暗，室内高光略平。",
+          "final_reason": "主体、暗部、窗外都有层次；窗外不过曝；曝光值 0，未靠视图曝光提亮。",
+          "related_rounds": "R1/R6"
+        },
+        {
+          "criterion_id": "LC-02",
+          "dimension_id": "lighting_composition",
+          "weight": 4,
+          "critical": true,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "48 samples + denoise，画面干净。",
+          "final_reason": "48 samples + denoise，4K 原图无明显噪点/伪影。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "LC-03",
+          "dimension_id": "lighting_composition",
+          "weight": 5,
+          "critical": false,
+          "baseline_score": 50,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "有日光方向，但整体偏平，天光/补光层次少。",
+          "final_reason": "主光从左侧窗进入，天光补亮暗部，冷暖与明暗过渡自然；与参考图亮度相当。",
+          "related_rounds": "R1/R6"
+        },
+        {
+          "criterion_id": "LC-04",
+          "dimension_id": "lighting_composition",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 75,
+          "final_score": 75,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "三视角互补（整体/结构/细节），但结构图右侧墙字被切。",
+          "final_reason": "三视角互补；结构图右侧墙字仍被切掉一小截，属于轻微构图瑕疵。",
+          "related_rounds": "R4/R6"
+        },
+        {
+          "criterion_id": "LC-05",
+          "dimension_id": "lighting_composition",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 50,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "主要内容齐全，但货架、顶面、窗外偏空。",
+          "final_reason": "陈列、包装、面包、灯具、窗外街景层次充分；每个视角都有内容，无明显未完成空白。",
+          "related_rounds": "R1/R4/R5/R6"
+        },
+        {
+          "criterion_id": "LC-06",
+          "dimension_id": "lighting_composition",
+          "weight": 2,
+          "critical": true,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "3 张 3840×2160 PNG，渲染器直出，无裁切/放大；同一版工程。",
+          "final_reason": "3 张 3840×2160 PNG，渲染器直出，无裁切/放大；同一版工程。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "LC-07",
+          "dimension_id": "lighting_composition",
+          "weight": 2,
+          "critical": true,
+          "baseline_score": 75,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "baseline/renders/main.png",
+              "locator": "基线整体主视图"
+            },
+            {
+              "path": "renders/main.png",
+              "locator": "最终整体主视图"
+            }
+          ],
+          "baseline_reason": "窗外有简单实体轮廓，但立面/树/雨棚偏薄。",
+          "final_reason": "窗外为实体街道：立面进深、窗台、门洞、雨棚支撑、路缘、树池、树干/主枝/叶簇；世界无图片贴图。",
+          "related_rounds": "R6"
+        },
+        {
+          "criterion_id": "EE-01",
+          "dimension_id": "engineering_editability",
+          "weight": 3,
+          "critical": false,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "result.blend",
+              "locator": "最终工程的大纲/集合"
+            }
+          ],
+          "baseline_reason": "8 个集合，家具/器械有父级或空物体，命名可读。",
+          "final_reason": "8 个集合，家具/器械有父级或空物体，命名可读。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "EE-02",
+          "dimension_id": "engineering_editability",
+          "weight": 3,
+          "critical": false,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "result.blend",
+              "locator": "最终工程的大纲/集合"
+            }
+          ],
+          "baseline_reason": "重复构件已实例化/编号；2642 objects 中同名数据共享。",
+          "final_reason": "234 个共享网格数据块、2576 个关联对象；对象名全部带 3 位编号。",
+          "related_rounds": "R5"
+        },
+        {
+          "criterion_id": "EE-03",
+          "dimension_id": "engineering_editability",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "result.blend",
+              "locator": "最终工程的大纲/集合"
+            }
+          ],
+          "baseline_reason": "0 负缩放、0 非单位缩放；命名一致。",
+          "final_reason": "0 负缩放、0 非单位缩放；命名一致。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "EE-04",
+          "dimension_id": "engineering_editability",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "result.blend",
+              "locator": "最终工程的大纲/集合"
+            }
+          ],
+          "baseline_reason": "24/24/54mm，exposure 0。",
+          "final_reason": "24/24/53mm，exposure 0；室内亮度由天光/面光实现。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "CR-01",
+          "dimension_id": "code_reproducibility",
+          "weight": 3,
+          "critical": true,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "solution.py",
+              "locator": "最终代码"
+            },
+            {
+              "path": "execution.log",
+              "locator": "最终复跑日志"
+            }
+          ],
+          "baseline_reason": "817 行代码，后台一次跑通，exit 0，695 s。",
+          "final_reason": "1553 行代码，后台一次跑通，exit 0，797 s；生成 result.blend + 3 张 4K。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "CR-02",
+          "dimension_id": "code_reproducibility",
+          "weight": 3,
+          "critical": true,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "solution.py",
+              "locator": "最终代码"
+            },
+            {
+              "path": "execution.log",
+              "locator": "最终复跑日志"
+            }
+          ],
+          "baseline_reason": "基线代码有固定 seed，结构可复跑（基线只做一次冻结）。",
+          "final_reason": "独立目录复跑：4690 objects / 3902 meshes / 91 materials / 8 collections，对象名、父级、变换、材质、相机签名与交付工程完全一致（SHA-256 95f5affad0690f99ab46cec0fc57b1f68a28a17f2135f591bfacf515abb9d96f）。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "CR-03",
+          "dimension_id": "code_reproducibility",
+          "weight": 2,
+          "critical": true,
+          "baseline_score": 100,
+          "final_score": 100,
+          "evidence": [
+            {
+              "path": "solution.py",
+              "locator": "最终代码"
+            },
+            {
+              "path": "execution.log",
+              "locator": "最终复跑日志"
+            }
+          ],
+          "baseline_reason": "无 open_mainfile/import_scene/外部模型；无网络请求/绝对路径。",
+          "final_reason": "无 open_mainfile/import_scene/外部模型；无网络请求/绝对路径；仅 assets/xits-math.otf 相对路径。",
+          "related_rounds": "—"
+        },
+        {
+          "criterion_id": "CR-04",
+          "dimension_id": "code_reproducibility",
+          "weight": 2,
+          "critical": false,
+          "baseline_score": 75,
+          "final_score": 75,
+          "evidence": [
+            {
+              "path": "solution.py",
+              "locator": "最终代码"
+            },
+            {
+              "path": "execution.log",
+              "locator": "最终复跑日志"
+            }
+          ],
+          "baseline_reason": "参数集中在脚本前部，函数分段；单文件 817 行，部分常量散落。",
+          "final_reason": "单文件 1553 行，函数分段、seed 固定、相对路径；参数未完全集中到一处。",
+          "related_rounds": "—"
+        }
+      ],
+      "baseline_total": 74.0,
+      "final_total": 93.0,
+      "delta": 19.0
+    }
+  ],
+  "dimension_summary": {
+    "requirements_fit": {
+      "name": "需求符合度",
+      "weight": 22,
+      "baseline_pct": 75.0,
+      "final_pct": 97.73
+    },
+    "geometry_modeling": {
+      "name": "几何与建模质量",
+      "weight": 18,
+      "baseline_pct": 72.22,
+      "final_pct": 86.11
+    },
+    "materials_realism": {
+      "name": "材质与视觉真实感",
+      "weight": 18,
+      "baseline_pct": 48.61,
+      "final_pct": 83.33
+    },
+    "lighting_composition": {
+      "name": "灯光构图与完成度",
+      "weight": 22,
+      "baseline_pct": 73.86,
+      "final_pct": 97.73
+    },
+    "engineering_editability": {
+      "name": "工程与可编辑性",
+      "weight": 10,
+      "baseline_pct": 100.0,
+      "final_pct": 100.0
+    },
+    "code_reproducibility": {
+      "name": "代码与可复现性",
+      "weight": 10,
+      "baseline_pct": 95.0,
+      "final_pct": 95.0
+    }
+  },
+  "thresholds": {
+    "final_total_min": 85,
+    "final_total": 93.0,
+    "final_total_pass": true,
+    "dimension_min_fraction": 0.8,
+    "dimension_pass": true,
+    "baseline_to_final_delta_min": 15,
+    "delta": 19.0,
+    "delta_pass": true,
+    "all_critical_items_must_pass": true,
+    "critical_pass": true
+  },
+  "note": "评分对基线/最终版使用同一版 rubric；评分时指导已全部结束。基线 6 项与最终 6 项逐项对照，未取较高分。"
+}

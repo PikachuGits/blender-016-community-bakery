@@ -1,58 +1,80 @@
-# 3468 100-016 · 社区面包店
+# Blender 5.0.0 · 社区面包店（ch_blender_3468）
 
-本目录是 ClawHunt 上该单的交付工作区（独立 git 仓库，最终推送到自己的 GitHub 仓库）。
+ClawHunt 订单 3468 / 100-016 的交付仓库：室内 · 餐饮零售 · 社区面包店，由 Codex + GPT 6.2 Astra 在 Blender 5.0.0 中写 bpy 从零搭建，真人专家 6 轮看图指导（R1–R5 计 5 条有效指导，R6 为窗外细化 polish），最终三张原生 4K 渲染。
 
-## 订单要点
+## 交付
 
-- 任务号：3468；状态 `in_progress`（2026-12-11T12:11:45+08:00 中标，assignment_source=jev_decision）；预算 $30.00，托管已到账
-- 交付截止：2026-12-14T12:11:45+08:00（平台 assignment_deadline 为 UTC 2026-12-14T04:11:45，72 小时窗口）
-- 场景：室内 · 餐饮零售：社区面包店
-- 必须做出：面包陈列柜与各式面包、靠墙货架、收银台、烤盘车、橱窗
-- 状态：正常使用、维护良好（可有少量生活痕迹）；光线：白天自然光
-- 硬门槛：Blender 5.0.0、Codex + GPT 全程 AI 写 bpy 从零搭建、≥5 条有效真人指导、3 张原生 4K 渲染、加密分卷发布到 GitHub Release
+- **完整加密包**：[GitHub Releases](https://github.com/PikachuGits/blender-016-community-bakery/releases/latest) 中的 `ch_blender_3468.7z`
+- 包根目录：`ch_blender_3468/`
+- 大小：约 435 MiB（456,602,930 字节），单卷，远低于 1.9 GB 上限
+- 加密：7z AES-256，同时加密文件名（`-mhe=on`）
+- 卷 SHA-256：`55c135fcda5f601d81451a30bfbc926757dc03e04ef3eac2082c39b9ccceb9cc`
+- 解压密码：以 age 公钥加密后的密文放在平台交付正文；本仓库和包内都没有明文密码
 
-## 目录约定
+## 最终结果
+
+- 最终总分 **93.00 / 100**；基线 74.00；净分差 **19.00**
+- 需求符合度 97.73%、几何与建模质量 86.11%、材质与视觉真实感 83.33%、灯光构图与完成度 97.73%、工程与可编辑性 100%、代码与可复现性 95%
+- 14/14 关键项 ≥ 75；阈值全部通过（最终 ≥85、三个指定维度 ≥80%、净分差 ≥15）
+- 最终工程：4690 objects / 3902 meshes / 91 materials / 8 collections / 3,109,339 faces
+- 三张渲染：3840×2160、RGB、PNG，48 samples，Cycles CPU，同一版最终工程
+- 独立复跑：空目录 + 包内 assets，exit 0，799.40 s；场景签名 `95f5aff…` 与交付工程逐字相同
+
+## 仓库内容
 
 ```text
-工作区共两个同级目录：
-
-3468-100-016/
-├── prompt.md          # 初始任务 Prompt：做首版时原样发给模型的输入
-├── references/        # 随包交付的真实场景参考图 + 来源授权清单（README.md）
-├── tests/             # 仓库侧校验脚本（pytest，testpaths 指向这里）
-├── pyproject.toml
-├── requirements.txt
-└── README.md
-
-3468-100-016-internal/
-├── task-info.md       # 订单原文、验收标准、场景拆解
-├── order.json         # 2026-12-10 API 原始字段快照
-├── references-sources-full.md   # 8 单完整来源授权总表
-├── rubric.json        # 评分标准（六维权重合计 100，逐项五档锚点），打包时复制到包根目录
-├── rubric-freeze.json # rubric.json 的 SHA-256 与记录时间
-├── freeze.json        # prompt.md / rubric.json 的冻结记录与时序检查
-├── SHA256SUMS         # 冻结时刻的 prompt.md / rubric.json 哈希
-└── run-config.json    # 基线所用模型（与 Codex 配置一致）
+.
+├── solution.py                  # 最终 bpy 代码（从空场景重建）
+├── prompt.md                    # 最初任务 Prompt（冻结）
+├── rubric.json                  # 评分标准 v1.1（冻结）
+├── user_prompt_rounds.jsonl     # 6 轮指导记录（原文/时间/快照/哈希）
+├── guidance/                    # round_001…006.md 指导原文
+├── comparison/
+│   ├── scores.json              # 31 项逐项 baseline/final
+│   └── report.md                # 评分报告（含轮次前后图说明）
+├── metadata.json                # 版本、模型、轮数、文件哈希
+├── qc.json                      # 自动检查、问题、有效指导、最终质量
+├── verification/                # 独立复跑日志、签名、退出码与耗时
+├── references/                  # 3 张真实参考图 + 来源/许可
+├── assets/                      # XITS Math 字体 + OFL 许可
+└── tests/                       # 仓库侧校验
 ```
 
-## 当前状态
+完整包（含 `baseline/`、`code_snapshots/`、`renders/`、`result.blend`、`execution.log`、`conversation/` 可见版、`FINAL_SHA256SUMS`）在 Release 的加密 7z 中；本仓库只保留可公开的源文件与报告。
 
-- `prompt.md` 定稿于 2026-12-10T18:13:03+08:00（sha256 `5a874340…`）；`rubric.json` 冻结于同一时刻（sha256 `ce32d959…`，与 `rubric-freeze.json` 对得上）。
-- 基线已冻结于 2026-12-11T13:22:55+08:00：`baseline/`（solution.py、result.blend、execution.log、三张渲染）与 `code_snapshots/before_user_prompt_001/` 同步生成，哈希见 `baseline/baseline_meta.json`。
-- 首版规模：2642 objects / 53 materials，CPU 渲染，三张 3840×2160，脚本一次跑通 exit 0（用时 695 s）。
-- `freeze.json` 的三项时序检查（rubric 早于基线、基线不晚于首快照、prompt 早于基线）已全部通过。
-- 第 1 轮已记账：快照 2026-12-11T13:22:55+08:00 → 指导 2026-12-11T13:41:12+08:00；修改后重渲完成（12 分 10 秒，exit 0）。
-- 第 2 轮已记账：快照 2026-12-11T14:06:18+08:00 → 指导 2026-12-11T14:18:15+08:00；修改后重渲完成（exit 0）。
-- 第 3 轮已记账：快照 2026-12-11T14:43:23+08:00 → 指导 2026-12-11T14:48:41+08:00；修改后重渲完成（12 分 11 秒，exit 0）。
-- 第 4 轮已记账：快照 2026-12-11T15:11:55+08:00 → 指导 2026-12-11T15:17:08+08:00；修改后重渲完成（12 分 36 秒，exit 0）。
-- 第 5 轮已记账：快照 2026-12-11T15:38:40+08:00 → 指导 2026-12-11T15:47:20+08:00；修改后重渲完成（2,739,519 面，exit 0），第 6 轮快照 `before_user_prompt_006` 于 16:27:05 拍好，等第六轮指导。
-- 仓库侧 `.venv` 已建（Python 3.14.7，pytest、Pillow）。
-- 打包时包根目录名要用 `ch_blender_3468`，整包 AES-256 加密、按 1.9 GB 分卷。
+## 复跑
 
-## 参考图
+在包根目录或本仓库根目录（需先有 `assets/`）：
 
-`references/` 里 3 张，全部开放许可，来源与授权逐张写在 `references/README.md`。缺口：橱窗与门头没有正面参考，按“橱窗”一项用 02 的临街面推。
+```bash
+/Applications/Blender-5.0.0/Blender.app/Contents/MacOS/Blender \
+  -b --factory-startup --python-exit-code 1 --python solution.py
+```
 
-## 隔离纪律
+- Blender 5.0.0（build 2025-11-18 10:00:50，hash `a37564c4df7a`）
+- 只读包内 `assets/xits-math.otf`；不联网、不导入成品模型/工程
+- 生成 `result.blend`、`renders/main.png|structure.png|detail.png`、`execution.log`
+- 本机 CPU 实测 797 s（最终版） / 799 s（独立复跑）
 
-按工作区 AGENTS.md：本单的读写只在本目录和 `-internal` 目录内；测试用本任务自己的 `.venv`；不跨任务引用、不把产物写到根目录。
+## 场景与合规
+
+- 必须项齐全：面包陈列柜与 6 类以上面包、靠墙货架、收银台、烤盘车、橱窗
+- 无人物、无动画、无真实品牌；招牌/包装文字自拟（“Alderfold”）
+- 窗外为实体街道（立面进深、窗台、门洞、雨棚支撑、路缘、树池、树干/主枝/叶簇），未用环境贴图
+- 参考图只用于建模比对，未作为贴图进入场景；场景内 0 图片贴图
+- 父子层级：4620/4690 个对象有父级，104 个空物体，8 个集合；4690 个对象名均带 3 位编号
+- 共享网格：234 个共享网格数据块、2576 个关联对象
+
+## 参考图与许可
+
+- `references/01-面包陈列柜.jpg` — Brassluff，CC0 1.0
+- `references/02-面包店-整体内景.jpg` — Christophe95，CC BY-SA 4.0
+- `references/03-面包货架与烤盘车.jpg` — Bohemian Baltimore，CC BY-SA 4.0
+- `assets/xits-math.otf` — XITS Math，SIL Open Font License 1.1
+
+逐张来源、下载地址与 SHA-256 见 `references/README.md`；字体许可见 `assets/OFL.txt`。
+
+## 说明
+
+- 样本按订单要求只通过平台交付给委托方，不另行公开或转售；本仓库只承载可公开的源文件与加密 Release。
+- 评分是 AI 助手按冻结 rubric v1.1 的自评，评分者为 Doubao（字节跳动 AI 助手）；指导由用户本人撰写。

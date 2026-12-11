@@ -1,0 +1,4 @@
+SIG 95f5affad0690f99ab46cec0fc57b1f68a28a17f2135f591bfacf515abb9d96f
+COUNTS [4690, 3902, 91, 8]
+CAMS [['01  |  Morning at Alderfold · 001', 24.0, 0.0], ['02  |  Service aisle & street · 001', 24.0, 0.0], ['03  |  The morning bake · 001', 53.0, 0.0]]
+SCENE ['CYCLES', 3840, 2160, 0.0, 'AgX - Medium High Contrast', 'METRIC', 1.0]

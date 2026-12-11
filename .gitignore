@@ -4,3 +4,13 @@ __pycache__/
 .DS_Store
 *.env
 *.blend1
+baseline/
+code_snapshots/
+renders/
+result.blend
+execution.log
+conversation/*.jsonl
+comparison/figures/
+verification/repro_renders/
+.preview/
+.preview.log

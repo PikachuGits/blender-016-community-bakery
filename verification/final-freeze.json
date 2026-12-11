@@ -1,0 +1,23 @@
+{
+  "frozen_at": "2026-12-11T17:02:20+08:00",
+  "final_round": 6,
+  "round_snapshot": "code_snapshots/before_user_prompt_006",
+  "round_prompt_at": "2026-12-11T16:34:09+08:00",
+  "render_completed_at": "2026-12-11T16:54:08+08:00",
+  "files": {
+    "solution.py": "sha256:e9b92d066018298272cf7875295e9dc3abc1e4e94a3a3da4f9811d55dca74ed0",
+    "result.blend": "sha256:11fa7c87767dafa1df319cca64b11cbeb06181eb23f6f3ba8edd5230aabf1b28",
+    "execution.log": "sha256:0821dfbbd0fa216d2063398b17343520741ab74699117583cea6460cb805d1fc",
+    "renders/main.png": "sha256:b583600f889687493e42a2a46fed43c7eaffada52eaaaecf09f339b704c81abf",
+    "renders/structure.png": "sha256:1a66fd5f7114fa488a6fea6e828e19698a3dd8bafd744730a825f1d0c7f09623",
+    "renders/detail.png": "sha256:c780e0dbdf277362e9a1e26e51bc8b70347ef0f7a6a8a81cf9c0c978a343bb42",
+    "prompt.md": "sha256:5a874340f1885b2361e02cde9c472c86198b750108fed54ffb588d743777218c",
+    "rubric.json": "sha256:ce32d95980a458270c51f0b25ec2331484897ba591443064725f8a300054917b"
+  },
+  "sequence_checks": {
+    "snapshot_before_prompt": "2026-12-11T16:27:05+08:00 < 2026-12-11T16:34:09+08:00",
+    "prompt_before_render": "2026-12-11T16:34:09+08:00 < 2026-12-11T16:54:08+08:00",
+    "six_rounds_six_snapshots": true
+  },
+  "note": "第 6 轮指导后重渲完成（exit 0，4690 objects / 92 materials / 3,109,339 faces）；最终版以本记录为准。"
+}

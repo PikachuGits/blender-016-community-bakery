@@ -1,0 +1,1146 @@
+{
+  "rubric_version": "1.1",
+  "order_id": 3468,
+  "sample_id": "ch_blender_3468",
+  "scene": "室内 · 餐饮零售：社区面包店",
+  "language": "zh-CN",
+  "dimensions": [
+    {
+      "dimension_id": "requirements_fit",
+      "name": "需求符合度",
+      "weight": 22
+    },
+    {
+      "dimension_id": "geometry_modeling",
+      "name": "几何与建模质量",
+      "weight": 18
+    },
+    {
+      "dimension_id": "materials_realism",
+      "name": "材质与视觉真实感",
+      "weight": 18
+    },
+    {
+      "dimension_id": "lighting_composition",
+      "name": "灯光构图与完成度",
+      "weight": 22
+    },
+    {
+      "dimension_id": "engineering_editability",
+      "name": "工程与可编辑性",
+      "weight": 10
+    },
+    {
+      "dimension_id": "code_reproducibility",
+      "name": "代码与可复现性",
+      "weight": 10
+    }
+  ],
+  "weights_total": 100,
+  "criteria": [
+    {
+      "criterion_id": "RF-01",
+      "dimension_id": "requirements_fit",
+      "criterion": "5项“必须做出”的内容全部在场，并且认得出来：面包陈列柜与各式面包、靠墙货架、收银台、烤盘车、橱窗。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "result.blend",
+          "locator": "对应的对象与集合"
+        }
+      ],
+      "weight": 8,
+      "critical": true,
+      "score_anchors": {
+        "0": "缺少三项或以上，或者多数项只是认不出来的占位块。",
+        "25": "缺两项，或者多项只是认不出来的占位块。",
+        "50": "缺一项，或者若干项的结构不成立，要靠说明才认得出来。",
+        "75": "全部在场并且认得出来，个别项的形态被简化、细节偏少。",
+        "100": "全部在场，形态和结构清楚，尺度与摆放符合社区面包店的真实做法。"
+      },
+      "verification": {
+        "method": "在主视图中逐项核对，并在工程里定位对应的对象。",
+        "steps": [
+          "打开 renders/main.png，对照清单逐项找：面包陈列柜与各式面包、靠墙货架、收银台、烤盘车、橱窗。",
+          "在 result.blend 中为每一项找到对应的对象或子层级。",
+          "对照 prompt.md 第二节，检查这些物件的位置关系。"
+        ],
+        "pass_condition": "5项全部能在画面中认出来，并且工程里都有对应的对象。"
+      }
+    },
+    {
+      "criterion_id": "RF-02",
+      "dimension_id": "requirements_fit",
+      "criterion": "这是一个完整的社区面包店室内空间：有完整的地、墙、顶和出入口；家具器物的位置、朝向和间距符合真实的使用方式；从三个视角看都成立，不是只对一个镜头成立的空壳。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        }
+      ],
+      "weight": 5,
+      "critical": false,
+      "score_anchors": {
+        "0": "空间用途不对，或者只有面向一个镜头的空壳，围合不完整。",
+        "25": "围合不完整，或者多处家具的位置、朝向明显不合使用方式。",
+        "50": "空间完整、用途认得出来，但有两三处位置关系明显不自然。",
+        "75": "布局基本可信，只有个别的间距或朝向略显别扭。",
+        "100": "三个视角下空间都完整成立，家具器物的位置、朝向和间距都符合社区面包店的真实使用方式。"
+      },
+      "verification": {
+        "method": "看三个视角，并检查房间的围合是否完整。",
+        "steps": [
+          "依次查看 main、structure、detail。",
+          "检查地面、墙面、顶面是否闭合，有没有为单个镜头留下的缺口。",
+          "检查主要家具之间的间距和朝向。"
+        ],
+        "pass_condition": "三个视角下空间都完整，没有明显不合理的摆放。"
+      }
+    },
+    {
+      "criterion_id": "RF-03",
+      "dimension_id": "requirements_fit",
+      "criterion": "画面中没有人物、人像和任何动画；招牌与包装上没有真实品牌和标志。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        }
+      ],
+      "weight": 2,
+      "critical": true,
+      "score_anchors": {
+        "0": "出现了人物、人像、动画或真实品牌。",
+        "25": "出现了疑似品牌标识、人物剪影或人形画像的内容。",
+        "50": "没有明确的禁用内容，但有一处需要放大确认的可疑对象。",
+        "75": "没有禁用内容，只有需要说明后可排除的疑点。",
+        "100": "三个视角和工程里都没有人物、人像、动画和真实品牌。"
+      },
+      "verification": {
+        "method": "看三个视角，并检查工程里的动画数据。",
+        "steps": [
+          "在三个视角里查找人物、人像、品牌标识。",
+          "在 result.blend 中检查有没有动画数据。"
+        ],
+        "pass_condition": "画面和工程里都没有任何禁用内容。"
+      }
+    },
+    {
+      "criterion_id": "RF-06",
+      "dimension_id": "requirements_fit",
+      "criterion": "场景的状态符合“正常使用、维护良好”：“可以有少量生活痕迹，但不显破败”，例如地面被踩出的轻微痕迹、柜台附近的少量面包碎屑。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "场景状态与要求明显相反。",
+        "25": "状态明显偏离。",
+        "50": "状态只有一半符合要求。",
+        "75": "状态基本符合，痕迹的多少略有出入。",
+        "100": "状态与“正常使用、维护良好”完全相符。"
+      },
+      "verification": {
+        "method": "对照要求的状态检查表面的新旧程度。",
+        "steps": [
+          "在三个视角中查看家具、地面、墙面和织物的新旧程度。",
+          "对照“正常使用、维护良好”判断是否一致。"
+        ],
+        "pass_condition": "场景状态与要求一致。"
+      }
+    },
+    {
+      "criterion_id": "RF-04",
+      "dimension_id": "requirements_fit",
+      "criterion": "店内的关系要成立：面包陈列柜放在顾客与店员之间，顾客一侧是玻璃和层板，面包摆在层板上；收银台紧邻陈列柜；靠墙货架沿墙排列，放有包装好的面包或商品；橱窗朝向店外，从店内能透过橱窗看到街面；烤盘车停在不挡顾客通道的位置；店内留出顾客通行和排队的空间。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        }
+      ],
+      "weight": 3,
+      "critical": true,
+      "score_anchors": {
+        "0": "社区面包店的关键使用关系基本不成立。",
+        "25": "关键关系多处有错，空间难以按原定用途使用。",
+        "50": "关系大体成立，但有两三处明显不合实际。",
+        "75": "关系成立，个别位置不够顺手或不够典型。",
+        "100": "关系完全成立，处处符合社区面包店的真实做法。"
+      },
+      "verification": {
+        "method": "对照 prompt.md 第二节逐句核对空间关系。",
+        "steps": [
+          "打开 renders/main.png 和 renders/structure.png。",
+          "逐句核对 prompt.md 第二节列出的各项位置关系。",
+          "对有尺寸要求的关系，在 result.blend 里量出实际数值。"
+        ],
+        "pass_condition": "第二节列出的各项关系都成立，有尺寸要求的，量出来的数值在要求范围内。"
+      }
+    },
+    {
+      "criterion_id": "RF-05",
+      "dimension_id": "requirements_fit",
+      "criterion": "面包的形态不少于 5 种（例如圆面包、长棍、吐司、可颂、贝果），大小和摆放像真实陈列；价签和招牌上的文字自拟，不出现真实品牌。",
+      "evidence": [
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "renders/main.png",
+          "locator": "可见的文字与图案"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "本项要求的内容缺失。",
+        "25": "有相关内容，但明显失真或无法阅读。",
+        "50": "内容基本成立，但比较粗糙。",
+        "75": "内容可信，个别地方经不起细看。",
+        "100": "面包有 5 种以上形态，大小和摆放像真陈列；价签、招牌文字自拟且可读。"
+      },
+      "verification": {
+        "method": "在近景和主视图中检查文字、图案和自绘内容。",
+        "steps": [
+          "打开 renders/detail.png 和 renders/main.png，查看相关的文字与图案。",
+          "检查这些内容的来源是否为自拟，有没有真实品牌或真实形象。"
+        ],
+        "pass_condition": "相关内容齐全、可读，并且全部是自拟的。"
+      }
+    },
+    {
+      "criterion_id": "GM-01",
+      "dimension_id": "geometry_modeling",
+      "criterion": "物件之间的接触关系合理：落地的物件贴地不悬空，桌面上的物件与桌面接触，面包与层板、陈列柜与地面、烤盘车的轮子与地面、货架与墙面和地面；没有相互穿插，没有浮空，没有不合理的支撑。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        }
+      ],
+      "weight": 6,
+      "critical": true,
+      "score_anchors": {
+        "0": "多处明显穿插、悬空或不可能的支撑。",
+        "25": "有一处以上严重问题，或者多处中度问题。",
+        "50": "大体接触成立，仍然有几处明显的错误。",
+        "75": "没有明显的错误，只有轻微的接触瑕疵。",
+        "100": "三个视角和工程检查都没有发现穿插、悬空或错误的支撑。"
+      },
+      "verification": {
+        "method": "三个视角目检，并用脚本核对关键物件底面与支撑面的高度。",
+        "steps": [
+          "在三个视角中逐件检查落地物件和桌面物件的接触处。",
+          "在 Blender 里对关键物件计算包围盒最低点与支撑面的高度差。",
+          "重点检查：面包与层板、陈列柜与地面、烤盘车的轮子与地面、货架与墙面和地面。"
+        ],
+        "pass_condition": "目检没有发现穿插、悬空和错误支撑，脚本检查的高度差在允许的接触误差以内。"
+      }
+    },
+    {
+      "criterion_id": "GM-02",
+      "dimension_id": "geometry_modeling",
+      "criterion": "网格没有破面、翻转的法线，也没有明显错误的表面结构。",
+      "evidence": [
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        }
+      ],
+      "weight": 4,
+      "critical": true,
+      "score_anchors": {
+        "0": "有严重破面或大面积法线翻转。",
+        "25": "多处可见破面、裂缝或阴影发黑。",
+        "50": "整体可用，但有少数明显的网格瑕疵。",
+        "75": "整体干净，只有可以忽略的小瑕疵。",
+        "100": "关键网格的非流形边和法线检查通过，画面里没有表面故障。"
+      },
+      "verification": {
+        "method": "检查关键网格，并观察渲染中的表面瑕疵。",
+        "steps": [
+          "在 Blender 里对主要网格对象做非流形边和法线朝向检查。",
+          "在三个视角中查找破面、黑面和异常的阴影。"
+        ],
+        "pass_condition": "没有影响观感或编辑的破面与法线错误。"
+      }
+    },
+    {
+      "criterion_id": "GM-03",
+      "dimension_id": "geometry_modeling",
+      "criterion": "关键结构各自独立成件，可以单独选中、移动和替换，而不是合并成一整块网格：面包陈列柜、面包、靠墙货架、收银台、烤盘车、橱窗。",
+      "evidence": [
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        },
+        {
+          "path": "solution.py",
+          "locator": "关键结构的生成代码"
+        }
+      ],
+      "weight": 4,
+      "critical": true,
+      "score_anchors": {
+        "0": "关键结构大多合并在一整块网格里，没法单独编辑。",
+        "25": "多数关键结构不能单独选中。",
+        "50": "部分关键结构独立，其余混在一起。",
+        "75": "关键结构基本独立成件，个别部件混在父级的网格里。",
+        "100": "每一项关键结构都能单独选中、移动和替换，层级关系清楚。"
+      },
+      "verification": {
+        "method": "在工程里逐项选中关键结构。",
+        "steps": [
+          "在 result.blend 中逐项点击选中：面包陈列柜、面包、靠墙货架、收银台、烤盘车、橱窗等关键结构。",
+          "确认每一项是独立的对象或子层级，可以单独移动。"
+        ],
+        "pass_condition": "关键结构全部可以单独选中并编辑。"
+      }
+    },
+    {
+      "criterion_id": "GM-04",
+      "dimension_id": "geometry_modeling",
+      "criterion": "按 1 单位 = 1 米建立场景，主要家具器物的尺寸与真实一致（陈列柜的台面高约 0.9 m，货架高约 1.8–2 m，单个面包约 0.08–0.4 m），空间尺度与人在其中的使用方式相符。",
+      "evidence": [
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        },
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "尺度明显错误，物件的大小和空间对不上。",
+        "25": "多件主要物件的尺寸明显失真。",
+        "50": "空间尺度正确，但有两三件主要物件的尺寸偏差明显。",
+        "75": "主要物件的尺寸可信，个别细节的尺寸略偏。",
+        "100": "按 1 单位 = 1 米建立，主要物件的尺寸与真实一致（陈列柜的台面高约 0.9 m，货架高约 1.8–2 m，单个面包约 0.08–0.4 m）。"
+      },
+      "verification": {
+        "method": "在工程里量出主要物件的实际尺寸。",
+        "steps": [
+          "在 result.blend 中查看场景单位设置。",
+          "量出主要家具器物的长、宽、高，与真实尺寸对照。"
+        ],
+        "pass_condition": "场景单位为米，主要物件的尺寸与真实尺寸的偏差在合理范围内。"
+      }
+    },
+    {
+      "criterion_id": "GM-05",
+      "dimension_id": "geometry_modeling",
+      "criterion": "陈列柜要有柜体、层板、玻璃和价签，面包与层板接触、不穿插；烤盘车有多层架子，每个轮子都落地；收银台有台面厚度和柜体。",
+      "evidence": [
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        }
+      ],
+      "weight": 2,
+      "critical": true,
+      "score_anchors": {
+        "0": "面包浮在层板上方或互相穿插；陈列柜只有玻璃没有柜体；烤盘车轮子悬空。",
+        "25": "相关构造多处错误，多数部件不可信。",
+        "50": "构造大体成立，但有两三处明显错误。",
+        "75": "构造可信，个别细节偏简。",
+        "100": "陈列柜的柜体、层板、玻璃和价签齐全，面包贴在层板上；烤盘车轮子全部落地。"
+      },
+      "verification": {
+        "method": "在近景中检查构造，并在工程里查看部件。",
+        "steps": [
+          "打开 renders/detail.png，检查相关构造。",
+          "在 result.blend 中查看这些部件的组成和连接方式。"
+        ],
+        "pass_condition": "相关构造齐全，部件之间的连接方式可信。"
+      }
+    },
+    {
+      "criterion_id": "MR-01",
+      "dimension_id": "materials_realism",
+      "criterion": "木材、石材、金属、玻璃、织物、塑料等主要材质有合适的粗糙度、反射和细节层次，没有残留的默认材质。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "result.blend",
+          "locator": "材质节点"
+        }
+      ],
+      "weight": 5,
+      "critical": false,
+      "score_anchors": {
+        "0": "大面积是默认的灰色材质，材质之间无法区分。",
+        "25": "多数材质只有颜色的差别，反射和粗糙度明显不对。",
+        "50": "主要材质能区分，但质感偏平，或者高光明显失真。",
+        "75": "主要材质可信，少数材质略显单一。",
+        "100": "各类材质的反射、粗糙度和微表面都可信，经得起近景细看。"
+      },
+      "verification": {
+        "method": "看三个视角的材质表现，并抽查材质节点。",
+        "steps": [
+          "查看 main 和 detail 中各类材质的高光、反射和粗糙程度。",
+          "在工程里抽查是否有对象仍在使用默认材质。"
+        ],
+        "pass_condition": "主要材质都能区分并且可信，没有默认材质残留。"
+      }
+    },
+    {
+      "criterion_id": "MR-02",
+      "dimension_id": "materials_realism",
+      "criterion": "地面、墙面、顶面这类大面积的材质做足了：有纹理层次、光泽变化和接缝构造，撑得住近景。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        }
+      ],
+      "weight": 4,
+      "critical": false,
+      "score_anchors": {
+        "0": "地面、墙面是纯色平面，没有任何细节。",
+        "25": "大面积材质只有一张平铺的贴图，比例或方向不对。",
+        "50": "大面积材质有纹理，但层次单一、重复明显。",
+        "75": "大面积的材质有变化和层次，细看略平。",
+        "100": "地面、墙面、顶面各自都有足够的纹理层次、光泽变化和接缝构造。"
+      },
+      "verification": {
+        "method": "在三个视角中检查大面积表面。",
+        "steps": [
+          "查看 main 和 structure 中的地面、墙面、顶面。",
+          "在 detail 中查看近景处的大面积材质。"
+        ],
+        "pass_condition": "大面积的材质有层次和变化，没有裸露的纯色平面。"
+      }
+    },
+    {
+      "criterion_id": "MR-03",
+      "dimension_id": "materials_realism",
+      "criterion": "表面的光泽、磨损和痕迹与“正常使用、维护良好”一致：例如地面被踩出的轻微痕迹、柜台附近的少量面包碎屑。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        }
+      ],
+      "weight": 3,
+      "critical": false,
+      "score_anchors": {
+        "0": "表面全新一片，或者脏乱失真，与要求的状态相反。",
+        "25": "痕迹与状态明显不符。",
+        "50": "有少量痕迹，但分布生硬。",
+        "75": "痕迹自然，与状态相符，细节略少。",
+        "100": "表面的光泽、磨损和痕迹与“正常使用、维护良好”完全一致，分布自然。"
+      },
+      "verification": {
+        "method": "在三个视角中检查表面新旧程度是否一致。",
+        "steps": [
+          "查看 main 和 detail 中的家具、地面、墙面表面。",
+          "判断新旧程度是否与要求的状态一致，分布是否自然。"
+        ],
+        "pass_condition": "表面的新旧程度与要求的状态一致，并且全场景统一。"
+      }
+    },
+    {
+      "criterion_id": "MR-04",
+      "dimension_id": "materials_realism",
+      "criterion": "使用贴图或程序纹理时，比例和方向正确，没有拉伸、错位和明显的平铺重复；用到的素材放在 assets/ 里，并记录了来源与许可。",
+      "evidence": [
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "assets/",
+          "locator": "用到的贴图与字体（使用了才检查）"
+        },
+        {
+          "path": "solution.py",
+          "locator": "材质与贴图的加载代码"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "贴图大面积拉伸、错位，或者直接照搬了参考照片。",
+        "25": "多处纹理的比例或方向错误。",
+        "50": "纹理基本正确，个别地方拉伸或重复明显。",
+        "75": "纹理的比例和方向正确，素材来源的记录略有遗漏。",
+        "100": "纹理的比例和方向正确，没有拉伸；用到的素材都在 assets/ 里，并记录了来源与许可。"
+      },
+      "verification": {
+        "method": "看近景中的纹理，并检查素材目录和代码。",
+        "steps": [
+          "在 detail 中查看木纹、砖缝、织物等纹理的比例和方向。",
+          "检查 assets/ 目录和 references/README.md，核对素材的来源记录。"
+        ],
+        "pass_condition": "纹理没有明显的拉伸和错位，用到的素材都有来源和许可记录。"
+      }
+    },
+    {
+      "criterion_id": "MR-05",
+      "dimension_id": "materials_realism",
+      "criterion": "主要构件的形态、比例和色调与 references/ 里的参考照片一致（陈列柜的分层和货架、收银区的位置关系）；参考图没有拍到的构件，按文字要求建成可信的真实做法。不要求复刻照片的构图。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "references/01-面包陈列柜.jpg",
+          "locator": "参考图"
+        },
+        {
+          "path": "references/02-面包店-整体内景.jpg",
+          "locator": "参考图"
+        },
+        {
+          "path": "references/03-面包货架与烤盘车.jpg",
+          "locator": "参考图"
+        }
+      ],
+      "weight": 4,
+      "critical": false,
+      "score_anchors": {
+        "0": "构件的形态与参考图明显不符。",
+        "25": "多处主要构件的形态、比例与参考图对不上。",
+        "50": "部分吻合，部分偏差明显。",
+        "75": "主要构件的形态、比例和色调与参考图基本一致。",
+        "100": "主要构件的形态、比例和色调与参考图一致（陈列柜的分层和货架、收银区的位置关系）。"
+      },
+      "verification": {
+        "method": "把渲染图与参考照片并排对照。",
+        "steps": [
+          "把 renders/main.png 与 references/ 中的照片并排放置。",
+          "对照这些方面逐项比较：陈列柜的分层和货架、收银区的位置关系。",
+          "确认没有把参考照片当作贴图使用。"
+        ],
+        "pass_condition": "主要构件与参考图吻合，没有照搬参考照片。"
+      }
+    },
+    {
+      "criterion_id": "LC-01",
+      "dimension_id": "lighting_composition",
+      "criterion": "白天自然光下室内曝光正确：主体清楚可读，窗外没有大面积过曝，暗部保留了细节；没有靠视图曝光或过高的胶片曝光来提亮。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "result.blend",
+          "locator": "色彩管理与场景曝光设置"
+        }
+      ],
+      "weight": 5,
+      "critical": true,
+      "score_anchors": {
+        "0": "大面积过曝或欠曝，主体看不清。",
+        "25": "窗外或灯光周围大面积死白，或者室内整体偏暗。",
+        "50": "主体可读，但高光或暗部有明显丢失。",
+        "75": "曝光基本正确，只有小范围的高光或暗部略为丢失。",
+        "100": "主体、暗部和窗外都有层次，没有任何区域失控，也没有靠视图曝光来提亮。"
+      },
+      "verification": {
+        "method": "目检三个视角，并查看工程里的曝光设置。",
+        "steps": [
+          "查看 main、structure、detail 的高光与暗部。",
+          "在 result.blend 中检查色彩管理里的曝光值和场景的胶片曝光设置。"
+        ],
+        "pass_condition": "没有失控的过曝或欠曝，曝光设置在正常范围内。"
+      }
+    },
+    {
+      "criterion_id": "LC-02",
+      "dimension_id": "lighting_composition",
+      "criterion": "渲染画面没有明显的噪点、破损的阴影和刺眼的伪影。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        }
+      ],
+      "weight": 4,
+      "critical": true,
+      "score_anchors": {
+        "0": "噪点或伪影盖住了主体。",
+        "25": "多个区域的噪点、闪烁或阴影瑕疵很突出。",
+        "50": "能看出噪点，主体还可以使用。",
+        "75": "整体干净，暗部有轻微的噪点。",
+        "100": "主体和暗部都干净，没有渲染伪影。"
+      },
+      "verification": {
+        "method": "在原始分辨率下检查三个视角。",
+        "steps": [
+          "在原始分辨率下查看暗部、接触阴影和反射区域。",
+          "记录噪点或伪影的位置和范围。"
+        ],
+        "pass_condition": "没有影响验收的噪点和伪影。"
+      }
+    },
+    {
+      "criterion_id": "LC-03",
+      "dimension_id": "lighting_composition",
+      "criterion": "白天自然光有层次：主光方向明确，有天光和补光，明暗过渡柔和，整体不比参考图灰暗。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        }
+      ],
+      "weight": 5,
+      "critical": false,
+      "score_anchors": {
+        "0": "光线平淡或灰暗，看不出自然光的方向。",
+        "25": "整体比参考图灰暗，或者只有一盏均匀的光。",
+        "50": "有自然光，但层次单薄，明暗的过渡生硬。",
+        "75": "自然光的方向明确，有明暗层次，局部略平。",
+        "100": "主光方向清楚，天光和补光到位，冷暖与明暗的过渡自然，整体不比参考图灰暗。"
+      },
+      "verification": {
+        "method": "看主视图和结构图中的光线，并与参考图比较亮度。",
+        "steps": [
+          "查看 main 和 structure，判断主光的方向和明暗层次。",
+          "与 references/ 中的照片并排比较整体亮度。"
+        ],
+        "pass_condition": "自然光有方向、有层次，整体亮度不低于参考图。"
+      }
+    },
+    {
+      "criterion_id": "LC-04",
+      "dimension_id": "lighting_composition",
+      "criterion": "主视图、结构补充图和细节近景三个视角互补、构图清楚：主体不被遮挡，三个视角不是重复的机位。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "多个视角重复或被遮挡，看不出互补。",
+        "25": "三个视角里有两个基本相同。",
+        "50": "视角各不相同，但有一张的构图或主体选择不佳。",
+        "75": "三个视角互补并且构图清楚，还有改进的空间。",
+        "100": "三个视角各自说明一个问题（整体、结构、细节），构图清楚。"
+      },
+      "verification": {
+        "method": "看三张图的视角和构图。",
+        "steps": [
+          "依次查看 main、structure、detail。",
+          "判断三个视角是否互补，主体是否清楚。"
+        ],
+        "pass_condition": "三个视角各不相同、互相补充，主体清楚。"
+      }
+    },
+    {
+      "criterion_id": "LC-05",
+      "dimension_id": "lighting_composition",
+      "criterion": "场景的完成度高：陈设、细节、材质和灯光层次的丰富度不低于委托方给出的参照样本（一条普通室内走廊，约 1,800 个对象、30 多种材质，只用来感受体量，不按数量打分）；每个视角都没有未完成的空白区域。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "场景里只有几件占位物，大面积空白。",
+        "25": "陈设稀少，有明显的未完成区域。",
+        "50": "主要内容齐全，但细节和层次明显少于参照样本。",
+        "75": "陈设、材质和灯光层次接近参照样本，个别角度偏空。",
+        "100": "陈设、细节、材质和灯光层次都很充分，每个视角都成立。"
+      },
+      "verification": {
+        "method": "看三个视角的完整程度。",
+        "steps": [
+          "依次查看三个视角，找出空白或未完成的区域。",
+          "与委托方给出的参照样本比较陈设和细节的丰富程度。"
+        ],
+        "pass_condition": "每个视角都内容完整，没有未完成的空白区域。"
+      }
+    },
+    {
+      "criterion_id": "LC-06",
+      "dimension_id": "lighting_composition",
+      "criterion": "renders/ 里的 main、structure、detail 三张图都是渲染器直接输出的原生 4K：长边不少于 3840 像素、短边不少于 2160 像素，没有放大、裁切或后期修图，并且来自同一版工程。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "renders/detail.png",
+          "locator": "细节近景"
+        },
+        {
+          "path": "execution.log",
+          "locator": "三张图的输出记录"
+        }
+      ],
+      "weight": 2,
+      "critical": true,
+      "score_anchors": {
+        "0": "缺图，或者图像不是渲染器的直接输出。",
+        "25": "有图像被放大、裁切，或者不是来自同一版工程。",
+        "50": "三张图齐全且同源，但分辨率没有达到要求。",
+        "75": "三张图都是原生 4K、同源直出，个别图像参数与记录略有出入。",
+        "100": "三张图都是原生 4K、同一版工程、由渲染器直接输出，没有任何放大、裁切或修图。"
+      },
+      "verification": {
+        "method": "读取 PNG 的像素尺寸和元数据，并核对日志。",
+        "steps": [
+          "读取三张 PNG 的像素尺寸。",
+          "查看 PNG 内嵌的渲染信息和 execution.log 里的输出记录。",
+          "确认三张图来自同一版工程。"
+        ],
+        "pass_condition": "三张图的长边都不小于 3840 像素、短边都不小于 2160 像素，并且是渲染器直接输出。"
+      }
+    },
+    {
+      "criterion_id": "LC-07",
+      "dimension_id": "lighting_composition",
+      "criterion": "窗外如果看得到室外，室外要么建成了实体模型，要么被窗帘等遮住；没有用环境贴图来充当窗外的景色。",
+      "evidence": [
+        {
+          "path": "renders/main.png",
+          "locator": "整体主视图"
+        },
+        {
+          "path": "renders/structure.png",
+          "locator": "结构补充图"
+        },
+        {
+          "path": "result.blend",
+          "locator": "窗外的几何与世界设置"
+        }
+      ],
+      "weight": 2,
+      "critical": true,
+      "score_anchors": {
+        "0": "直接把环境贴图当成窗外的景色。",
+        "25": "窗外只有贴片伪装，没有实体构造。",
+        "50": "窗外有简单的实体轮廓，但明显撑不住视角。",
+        "75": "窗外由实体模型或窗帘处理，少数细节被简化。",
+        "100": "窗外的室外要么是尺度可信的实体模型，要么被窗帘自然遮住，没有用环境贴图代替。"
+      },
+      "verification": {
+        "method": "看窗口的视角，并检查世界贴图的用法。",
+        "steps": [
+          "在 main 和 structure 中查看窗口处能看到的内容。",
+          "在 result.blend 中检查世界贴图是否被用来显示窗外的景色。"
+        ],
+        "pass_condition": "窗外没有用环境贴图代替室外。"
+      }
+    },
+    {
+      "criterion_id": "EE-01",
+      "dimension_id": "engineering_editability",
+      "criterion": "场景的层级清楚：成件的家具和器械用父子层级或空物体组织起来，对象、集合、材质的命名一眼能看懂。",
+      "evidence": [
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        }
+      ],
+      "weight": 3,
+      "critical": false,
+      "score_anchors": {
+        "0": "工程混乱，对象都是默认名，找不到东西。",
+        "25": "多数家具没有层级，命名随意。",
+        "50": "能够编辑，但组织零散。",
+        "75": "层级和命名基本清楚，少量对象没有归位。",
+        "100": "成件的家具各有父级或空物体来组织，对象、集合、材质的命名都能看懂。"
+      },
+      "verification": {
+        "method": "在 Blender 里查看大纲视图和父子关系。",
+        "steps": [
+          "打开 result.blend，浏览大纲视图中的集合结构。",
+          "抽查主要家具的父子关系和命名。"
+        ],
+        "pass_condition": "主要家具都有清晰的层级和命名。"
+      }
+    },
+    {
+      "criterion_id": "EE-02",
+      "dimension_id": "engineering_editability",
+      "criterion": "重复的构件（面包、层板、价签、烤盘、货架上的包装）用实例、关联复制或合并网格来处理，并且各有自己的编号，没有大量没有编号的重复对象。",
+      "evidence": [
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        },
+        {
+          "path": "solution.py",
+          "locator": "重复构件的生成代码"
+        }
+      ],
+      "weight": 3,
+      "critical": false,
+      "score_anchors": {
+        "0": "重复的构件既没有做处理，也没有编号，大量同名对象混在一起。",
+        "25": "只有一部分重复的构件做了处理，编号缺失。",
+        "50": "做了实例或合并，但编号混乱。",
+        "75": "重复的构件已经实例化或合并，编号基本清楚。",
+        "100": "重复的构件（面包、层板、价签、烤盘、货架上的包装）全部用实例、关联复制或合并网格来处理，并且各有编号。"
+      },
+      "verification": {
+        "method": "在工程里检查重复构件的对象数据和名称。",
+        "steps": [
+          "在 result.blend 中查看这些重复构件的对象：面包、层板、价签、烤盘、货架上的包装。",
+          "检查它们是否共用网格数据，名称里是否带有编号。"
+        ],
+        "pass_condition": "重复的构件都做了实例化或合并处理，并且编号清楚。"
+      }
+    },
+    {
+      "criterion_id": "EE-03",
+      "dimension_id": "engineering_editability",
+      "criterion": "缩放归一，没有负缩放，命名规范前后一致。",
+      "evidence": [
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "缩放混乱，有负缩放，命名读不懂。",
+        "25": "多个对象有负缩放，或者缩放没有应用。",
+        "50": "没有负缩放，但部分对象的缩放没有归一。",
+        "75": "缩放基本归一，命名清楚。",
+        "100": "缩放全部归一，没有负缩放，命名规范前后一致。"
+      },
+      "verification": {
+        "method": "在工程里检查对象的变换数值。",
+        "steps": [
+          "在 Blender 中选中主要对象，查看缩放值。",
+          "用脚本查找缩放为负值的对象。"
+        ],
+        "pass_condition": "没有负缩放，主要对象的缩放已经归一。"
+      }
+    },
+    {
+      "criterion_id": "EE-04",
+      "dimension_id": "engineering_editability",
+      "criterion": "相机与曝光的设置合规：室内主相机的焦距不短于 24 mm；室内的亮度由天光或补光实现，没有靠视图曝光来提亮。",
+      "evidence": [
+        {
+          "path": "result.blend",
+          "locator": "工程"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "主相机的焦距短于 24 mm，或者靠视图曝光来提亮室内。",
+        "25": "焦距不合规，或者曝光补偿明显过高。",
+        "50": "焦距合规，但曝光设置偏高，画面有被提亮的痕迹。",
+        "75": "焦距和曝光设置合规，个别视角的焦距偏短。",
+        "100": "主相机的焦距不短于 24 mm，曝光设置正常，室内亮度由天光或补光实现。"
+      },
+      "verification": {
+        "method": "查看相机参数和色彩管理设置。",
+        "steps": [
+          "在 result.blend 中查看各相机的焦距。",
+          "查看色彩管理中的曝光值。"
+        ],
+        "pass_condition": "主相机焦距不短于 24 mm，曝光值为默认值或在合理范围内。"
+      }
+    },
+    {
+      "criterion_id": "CR-01",
+      "dimension_id": "code_reproducibility",
+      "criterion": "最终代码在 Blender 5.0.0 后台模式下从空场景一次运行成功，生成工程、三张渲染和真实的 execution.log。",
+      "evidence": [
+        {
+          "path": "solution.py",
+          "locator": "入口脚本"
+        },
+        {
+          "path": "execution.log",
+          "locator": "命令、输出、退出码、耗时"
+        }
+      ],
+      "weight": 3,
+      "critical": true,
+      "score_anchors": {
+        "0": "不能运行，或者需要人工修复才能跑完。",
+        "25": "需要多次修改，或者要依赖已有的场景才能生成。",
+        "50": "能跑完，但产物不齐全，或者日志缺失。",
+        "75": "一次跑通，产物齐全，日志略有缺项。",
+        "100": "在 Blender 5.0.0 后台从空场景一次跑通，工程、三张渲染和日志全部生成。"
+      },
+      "verification": {
+        "method": "在干净的 Blender 后台进程里运行最终代码。",
+        "steps": [
+          "从空场景启动 Blender 5.0.0 后台模式，运行 solution.py。",
+          "检查工程、三张渲染图和 execution.log 是否生成。"
+        ],
+        "pass_condition": "单次运行成功，并且生成了全部规定的产物。"
+      }
+    },
+    {
+      "criterion_id": "CR-02",
+      "dimension_id": "code_reproducibility",
+      "criterion": "用最终代码独立复跑得到的场景与最终交付的 result.blend 一致。",
+      "evidence": [
+        {
+          "path": "result.blend",
+          "locator": "最终工程"
+        },
+        {
+          "path": "solution.py",
+          "locator": "最终代码"
+        }
+      ],
+      "weight": 3,
+      "critical": true,
+      "score_anchors": {
+        "0": "复跑的结果与最终工程明显不同。",
+        "25": "主要结构或材质有差异。",
+        "50": "大体一致，个别对象或变换有差异。",
+        "75": "复跑的结果一致，只有可以解释的细微差异。",
+        "100": "在独立目录里复跑两次，对象、层级、变换、材质和相机都与最终工程一致。"
+      },
+      "verification": {
+        "method": "在独立目录里复跑，并与最终工程对比。",
+        "steps": [
+          "把 solution.py 复制到一个空的临时目录后运行。",
+          "对比两次运行的对象数量、名称、变换、材质和相机。"
+        ],
+        "pass_condition": "对象、变换、材质和相机与最终工程一致。"
+      }
+    },
+    {
+      "criterion_id": "CR-03",
+      "dimension_id": "code_reproducibility",
+      "criterion": "场景全部由 bpy 代码从空场景建立：没有导入成品 .blend 或成品模型，没有人工建模后再补代码，没有运行时下载，也没有使用本机的绝对路径。",
+      "evidence": [
+        {
+          "path": "solution.py",
+          "locator": "导入语句、文件路径与网络调用"
+        },
+        {
+          "path": "execution.log",
+          "locator": "运行时的外部依赖"
+        }
+      ],
+      "weight": 2,
+      "critical": true,
+      "score_anchors": {
+        "0": "导入了成品 .blend 或成品模型，或者有人工建模后再补代码的痕迹。",
+        "25": "有一部分主体来自外部的模型文件。",
+        "50": "主体由代码生成，但有来源不明的外部依赖。",
+        "75": "全部由代码从零建立，个别依赖说明不清。",
+        "100": "场景全部由 bpy 代码从空场景建立，没有任何成品导入，也没有运行时下载。"
+      },
+      "verification": {
+        "method": "审查代码和日志。",
+        "steps": [
+          "在 solution.py 中搜索导入 .blend 或 .fbx、.obj、.gltf 的语句。",
+          "搜索网络请求和本机绝对路径。",
+          "核对 execution.log 里记录的外部依赖。"
+        ],
+        "pass_condition": "代码里没有成品导入、网络请求和绝对路径。"
+      }
+    },
+    {
+      "criterion_id": "CR-04",
+      "dimension_id": "code_reproducibility",
+      "criterion": "代码组织清楚：参数集中、按模块或函数组织，随机种子固定，全部使用相对路径，不联网。",
+      "evidence": [
+        {
+          "path": "solution.py",
+          "locator": "整体结构"
+        }
+      ],
+      "weight": 2,
+      "critical": false,
+      "score_anchors": {
+        "0": "代码是一次性的脚本，没有办法修改参数。",
+        "25": "代码零散，随机性没有固定。",
+        "50": "能读懂，但参数散落，部分路径是写死的。",
+        "75": "结构清楚，随机种子固定，个别路径可以改进。",
+        "100": "参数集中、按模块组织，随机种子固定，全部使用相对路径，不联网。"
+      },
+      "verification": {
+        "method": "阅读代码。",
+        "steps": [
+          "浏览 solution.py 的整体结构，查看参数和随机种子的位置。",
+          "检查文件路径的写法。"
+        ],
+        "pass_condition": "代码结构清楚，随机种子固定，路径全部是相对路径。"
+      }
+    }
+  ],
+  "critical_items": {
+    "generic": [
+      "RF-03",
+      "GM-01",
+      "GM-02",
+      "GM-03",
+      "LC-01",
+      "LC-02",
+      "LC-06",
+      "LC-07",
+      "CR-01",
+      "CR-02",
+      "CR-03"
+    ],
+    "scene_specific": [
+      "RF-01",
+      "RF-04",
+      "GM-05"
+    ],
+    "pass_rule": "关键项的得分不低于 75 分视为通过。"
+  },
+  "pass_thresholds": {
+    "final_total_min": 85,
+    "dimension_min_fraction": 0.8,
+    "dimension_min_applies_to": [
+      "requirements_fit",
+      "materials_realism",
+      "lighting_composition"
+    ],
+    "baseline_to_final_delta_min": 15,
+    "all_critical_items_must_pass": true,
+    "critical_item_pass_score": 75
+  },
+  "scoring_notes": [
+    "每项只在 0、25、50、75、100 五个档位中取一档，再乘以该项的权重，得到该项的加权分。",
+    "交付分等于全部各项加权分的合计，不设保底分，也不在多次评分之间取较高的一次。",
+    "基线和最终版都用这一版 Rubric 评分，保留全部逐项分数、证据和理由，退步的项也要记录。",
+    "评分开始之前，不能向写指导的专家展示逐项得分、失分清单或任何评分结果。",
+    "本文件定稿之后计算 SHA-256；评分开始之后不能再修改。确实需要修改时，另出版本，并把基线和最终版都重新评一遍。",
+    "委托方的统一量表模板补充到本单之后，照模板重评一次，不需要重做场景。"
+  ]
+}

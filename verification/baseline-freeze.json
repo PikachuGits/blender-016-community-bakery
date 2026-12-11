@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-12-11T13:23:00+08:00",
+  "task_dir": "tasks/3468-100-016",
+  "prompt_md": {
+    "path": "prompt.md",
+    "sha256": "5a874340f1885b2361e02cde9c472c86198b750108fed54ffb588d743777218c",
+    "mtime": "2026-12-10T18:13:03+08:00"
+  },
+  "rubric_json": {
+    "path": "../3468-100-016-internal/rubric.json",
+    "sha256": "ce32d95980a458270c51f0b25ec2331484897ba591443064725f8a300054917b",
+    "mtime": "2026-12-10T18:13:03+08:00",
+    "criteria_count": 31,
+    "critical_count": 14,
+    "weights_total": 100
+  },
+  "baseline_mtime": "2026-12-11T13:22:55+08:00",
+  "first_snapshot": "before_user_prompt_001",
+  "checks": [
+    {
+      "name": "rubric 早于基线",
+      "ok": true,
+      "detail": "rubric 2026-12-10T18:13:03+08:00 vs baseline 2026-12-11T13:22:55+08:00"
+    },
+    {
+      "name": "基线不晚于首个快照",
+      "ok": true,
+      "detail": "baseline 2026-12-11T13:22:55+08:00 vs snapshot 2026-12-11T13:22:55+08:00"
+    },
+    {
+      "name": "prompt 早于基线",
+      "ok": true,
+      "detail": "prompt 2026-12-10T18:13:03+08:00"
+    }
+  ],
+  "note": "hash 与 mtime 为冻结时刻的实测值；评分开始后 rubric.json 不得再改，改则须出新版本并让基线与最终版全部重评。"
+}
