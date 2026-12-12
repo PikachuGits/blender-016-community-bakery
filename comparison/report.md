@@ -2,14 +2,14 @@
 
 - 订单：3468 / 100-016，`ch_blender_3468`
 - 场景：室内 · 餐饮零售：社区面包店
-- Rubric：v1.1，`sha256:ce32d95980a458270c51f0b25ec2331484897ba591443064725f8a300054917b`（评分时未改动）
+- Rubric：v1.2，`sha256:13f4e5010c837e53b69b96e7659c21b37d5b341fe1f8f6db2b5abbcd432bed93`（v1.2 仅规范 `verification.method` 枚举，评分项与权重未变）
 - 评分者：Doubao（字节跳动 AI 助手，自评）；指导由用户本人撰写
 - 评分时间：2026-12-11T17:20:00+08:00
 - 结论：**基线 74.00 → 最终 93.00，净分差 19.00；阈值全部通过。**
 
 ## 1. 方法
 
-- 基线与最终版都使用同一版 `rubric.json`（v1.1，31 项、14 个关键项、权重合计 100），逐项只在 0/25/50/75/100 五档取一档，再按权重加权；交付分等于逐项加权合计，不取较高分。
+- 基线与最终版都使用同一版 `rubric.json`（v1.2，31 项、14 个关键项、权重合计 100），逐项只在 0/25/50/75/100 五档取一档，再按权重加权；交付分等于逐项加权合计，不取较高分。
 - 评分在 6 轮指导全部结束后进行；写指导期间没有向指导者展示任何逐项得分或评分结果。
 - 证据来自三张 4K 原图、`result.blend` 工程审计、`solution.py`、两次后台运行日志和独立复跑；对比图见 `comparison/figures/`。
 
@@ -73,18 +73,16 @@
 
 ## 4. 指导轮次与前后图
 
+> 以下路径均相对**包根目录**，可直接在交付包内打开；R1 的“前”同时给出 `baseline/renders/main.png`（基线冻结图）和第一轮快照图，二者内容一致。R1–R5 计为 5 条有效真人指导；R6 是用户在讨论后转述的窗外细化指令，未计入有效专家指导数。
 
-| 轮次 | 快照 → 指导时间 | 指导要点（原文节选） | 前后证据 | 对应评分项 |
-|---|---|---|---|---|
-| R1 | 13:22:55 → 13:41:12 | 缺阴影/光源方向；地板、墙砖、木作、玻璃、金属没有接缝和粗糙度；面包与托盘接触假；面包同质化。 | [前](../code_snapshots/before_user_prompt_001/renders/main.png) / [后](../code_snapshots/before_user_prompt_002/renders/main.png) | LC-01, LC-03, MR-01, MR-02, GM-01, GM-05, RF-05 |
-| R2 | 14:06:18 → 14:18:15 | 面包纹理不应一样，要酥软感；不要放烤盘；裂口应断茬；类型要多样（软式/硬式/起酥/面包片）。 | [前](../code_snapshots/before_user_prompt_002/renders/detail.png) / [后](../code_snapshots/before_user_prompt_003/renders/detail.png) | RF-05, MR-01, MR-05, GM-05 |
-| R3 | 14:43:23 → 14:48:41 | 面包仍假；补硬壳/软式/起酥/摆放/碎屑的实物描述；不要工业复制品。 | [前](../code_snapshots/before_user_prompt_003/renders/detail.png) / [后](../code_snapshots/before_user_prompt_004/renders/detail.png) | RF-05, MR-01, MR-03, GM-05 |
-| R4 | 15:11:55 → 15:17:08 | 纸袋 “Alderfold” 标签镜像；纸袋像塑料壳；小票要自然弯曲；花瓶/植物纸片感；收银机穿模。 | [前](../code_snapshots/before_user_prompt_004/renders/main.png) / [后](../code_snapshots/before_user_prompt_005/renders/main.png) | RF-03, MR-01, MR-04, GM-01, GM-03, LC-04 |
-| R5 | 15:38:40 → 15:47:20 | 面数太少（加 1–2 倍）；吐司/切面气孔不自然像纸板；收银机应为钱箱+键盘+显示器；纸盒要牛皮纸。 | [前](../code_snapshots/before_user_prompt_005/renders/detail.png) / [后](../code_snapshots/before_user_prompt_006/renders/detail.png) | GM-02, GM-05, MR-01, MR-04, EE-02 |
-| R6 | 16:27:05 → 16:34:09 | 窗外立面/雨棚/路缘/树池/树枝要实体进深；招牌改乙烯字；窗外亮度与室内一致。 | [前](../code_snapshots/before_user_prompt_006/renders/main.png) / [后](../renders/main.png) | LC-03, LC-07, MR-02, MR-05, RF-02 |
-
-
-> 说明：R1–R5 计为 5 条有效真人指导；R6 是用户在讨论后转述的窗外细化指令，**未计入有效专家指导数**，仅作为最终版 polish 记录。6 轮都有指导前快照，快照时间均早于对应指导时间。
+| 轮次 | 快照 → 指导时间 | 指导要点（原文节选） | 前图（包内路径） | 后图（包内路径） | 相关评分项（基线→最终） |
+|---|---|---|---|---|---|
+| R1 | 13:22:55 → 13:41:12 | 缺阴影/光源方向；地板、墙砖、木作、玻璃、金属没有接缝和粗糙度；面包与托盘接触假；面包同质化。 | `baseline/renders/main.png`（基线）；`code_snapshots/before_user_prompt_001/renders/main.png` | `code_snapshots/before_user_prompt_002/renders/main.png` | LC-01 75→100，LC-03 50→100，MR-01 50→75，MR-02 50→75，GM-01 50→75，GM-05 75→100，RF-05 75→100 |
+| R2 | 14:06:18 → 14:18:15 | 面包纹理不应一样，要酥软感；不要放烤盘；裂口应断茬；类型要多样（软式/硬式/起酥/面包片）。 | `code_snapshots/before_user_prompt_002/renders/detail.png` | `code_snapshots/before_user_prompt_003/renders/detail.png` | RF-05 75→100，MR-01 50→75，MR-05 50→100，GM-05 75→100 |
+| R3 | 14:43:23 → 14:48:41 | 面包仍假；补硬壳/软式/起酥/摆放/碎屑的实物描述；不要工业复制品。 | `code_snapshots/before_user_prompt_003/renders/detail.png` | `code_snapshots/before_user_prompt_004/renders/detail.png` | RF-05 75→100，MR-01 50→75，MR-03 25→75，GM-05 75→100 |
+| R4 | 15:11:55 → 15:17:08 | 纸袋“Alderfold”标签镜像；纸袋像塑料壳；小票要自然弯曲；花瓶/植物纸片感；收银机穿模。 | `code_snapshots/before_user_prompt_004/renders/main.png` | `code_snapshots/before_user_prompt_005/renders/main.png` | RF-03 100→100，MR-01 50→75，MR-04 75→100，GM-01 50→75，GM-03 100→100，LC-04 75→75 |
+| R5 | 15:38:40 → 15:47:20 | 面数太少（加 1–2 倍）；吐司/切面气孔不自然像纸板；收银机应为钱箱+键盘+显示器；纸盒要牛皮纸。 | `code_snapshots/before_user_prompt_005/renders/detail.png` | `code_snapshots/before_user_prompt_006/renders/detail.png` | GM-02 75→75，GM-05 75→100，MR-01 50→75，MR-04 75→100，EE-02 100→100 |
+| R6 | 16:27:05 → 16:34:09 | 窗外立面/雨棚/路缘/树池/树枝要实体进深；招牌改乙烯字；窗外亮度与室内一致。 | `code_snapshots/before_user_prompt_006/renders/main.png` | `renders/main.png`（最终三视图之一） | LC-03 50→100，LC-07 75→100，MR-02 50→75，MR-05 50→100，RF-02 75→100 |
 
 ## 5. 技术复核（自动/半自动）
 

@@ -33,5 +33,11 @@
       "detail": "prompt 2026-12-10T18:13:03+08:00"
     }
   ],
-  "note": "hash 与 mtime 为冻结时刻的实测值；评分开始后 rubric.json 不得再改，改则须出新版本并让基线与最终版全部重评。"
+  "note": "hash 与 mtime 为冻结时刻的实测值；评分开始后 rubric.json 不得再改，改则须出新版本并让基线与最终版全部重评。",
+  "rubric_json_current": {
+    "path": "rubric.json",
+    "sha256": "sha256:13f4e5010c837e53b69b96e7659c21b37d5b341fe1f8f6db2b5abbcd432bed93",
+    "version": "1.2",
+    "note": "返修仅规范 verification.method 枚举；原冻结记录保留在 rubric_json 字段"
+  }
 }

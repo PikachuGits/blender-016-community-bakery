@@ -19,5 +19,11 @@
     "prompt_before_render": "2026-12-11T16:34:09+08:00 < 2026-12-11T16:54:08+08:00",
     "six_rounds_six_snapshots": true
   },
-  "note": "第 6 轮指导后重渲完成（exit 0，4690 objects / 92 materials / 3,109,339 faces）；最终版以本记录为准。"
+  "note": "第 6 轮指导后重渲完成（exit 0，4690 objects / 92 materials / 3,109,339 faces）；最终版以本记录为准。",
+  "rubric_json_current": {
+    "path": "rubric.json",
+    "sha256": "sha256:13f4e5010c837e53b69b96e7659c21b37d5b341fe1f8f6db2b5abbcd432bed93",
+    "version": "1.2",
+    "note": "返修仅规范 verification.method 枚举；原冻结记录保留在 files.rubric.json"
+  }
 }

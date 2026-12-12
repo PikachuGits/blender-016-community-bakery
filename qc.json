@@ -1,6 +1,6 @@
 {
   "sample_id": "ch_blender_3468",
-  "checked_at": "2026-12-11T17:20:00+08:00",
+  "checked_at": "2026-12-12T15:14:13+08:00",
   "automatic_checks": [
     {
       "id": "prompt_freeze",
@@ -10,7 +10,7 @@
     {
       "id": "rubric_freeze",
       "status": "pass",
-      "detail": "rubric.json v1.1 sha256 ce32d959…；权重合计 100；14 个关键项"
+      "detail": "rubric.json v1.2 sha256 13f4e501…；权重合计 100；14 个关键项；v1.2 仅规范 verification.method 枚举"
     },
     {
       "id": "baseline_freeze",
@@ -125,12 +125,17 @@
     {
       "id": "encryption",
       "status": "pass",
-      "detail": "7z AES-256 + -mhe=on；错误密码 exit 2；正确密码解出 104 个文件，根目录 ch_blender_3468"
+      "detail": "7z AES-256 + -mhe=on；错误密码 exit 2；正确密码解出 103 个文件，根目录 ch_blender_3468"
     },
     {
       "id": "volume_size",
       "status": "pass",
       "detail": "单卷约 435 MiB，远小于 1.9 GB 上限"
+    },
+    {
+      "id": "rework_round_1",
+      "status": "pass",
+      "detail": "已处理平台返修 10 条：正文下载/哈希配对、scores 31 项与 CR-01～CR-04、metadata 字段、qc 登记、原始 rollout、快照全文件登记、baseline.captured_at、report 真实前后图、快照 mtime、rubric verification.method 枚举。"
     }
   ],
   "issues": [
@@ -389,11 +394,11 @@
     "archive": "ch_blender_3468.7z",
     "format": "7z / LZMA2 / AES-256 / 加密文件名（-mhe=on）",
     "volume_count": 1,
-    "archive_size_mb": 436,
+    "archive_size_mb": "约 440 MB（以 Release 资产为准）",
     "volume_limit": "< 1.9 GB/卷",
     "password_delivery": "age 公钥加密；正文只贴密文",
-    "extraction_test": "7zz x 成功：104 文件、根目录 ch_blender_3468、FINAL_SHA256SUMS 全部 OK；错误密码 exit 2",
-    "archive_sha256_note": "卷 SHA-256 见交付正文（包内文件无法自指）"
+    "extraction_test": "7zz x 成功：103 个文件、根目录 ch_blender_3468；FINAL_SHA256SUMS 全部 OK；错误密码 exit 2（重打包后复测）",
+    "archive_sha256_note": "卷 SHA-256 见交付正文；包内 FINAL 不记录自身与加密包本体"
   },
-  "metadata_sha256": "sha256:dabefff4c3eb825c8df8115821b2708a6366e5f3a4c999f9ab0b09aa241e778e"
+  "note": "自评；评分口径与 rubric v1.2 一致；最终图与最终工程同版。"
 }

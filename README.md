@@ -1,14 +1,25 @@
 # Blender 5.0.0 · 社区面包店（ch_blender_3468）
 
-ClawHunt 订单 3468 / 100-016 的交付仓库：室内 · 餐饮零售 · 社区面包店，由 Codex + GPT 6.2 Astra 在 Blender 5.0.0 中写 bpy 从零搭建，真人专家 6 轮看图指导（R1–R5 计 5 条有效指导，R6 为窗外细化 polish），最终三张原生 4K 渲染。
+ClawHunt 订单 3468 / 100-016 的交付仓库（第 2 版返修）：室内 · 餐饮零售 · 社区面包店，由 Codex + GPT 6.2 Astra 在 Blender 5.0.0 中写 bpy 从零搭建，真人专家 6 轮看图指导（R1–R5 计 5 条有效指导，R6 为窗外细化 polish），最终三张原生 4K 渲染。
+
+## 返修 v2（2026-12-12）
+
+平台对第 1 次交付给出 `rework_requested`，共 10 条数据/格式/证据问题；场景、三张 4K 渲染和 6 轮指导本身已被认可，本版不重做场景，只修交付数据：
+
+- 交付正文下载区只列加密分卷 Release 直链；哈希区每卷一个 SHA-256；场景签名另置，不再混入下载/哈希区。
+- `comparison/scores.json` 按 rubric 31 项完整评分，补齐 CR-01～CR-04，加权总分复算为 74.00 → 93.00。
+- `metadata.json` 规范 `blender_version`（字符串 `5.0.0`）、`scene_type`（`indoor`）、`human_intervention`（布尔 `true`），补 `baseline.captured_at`，并把 `qc.json` 纳入 `file_hashes`/`FINAL_SHA256SUMS`。
+- `conversation/` 改为未经改写的 4 个 Codex 原始 rollout；每轮 `code_files`/`snapshot_artifacts` 登记快照全部 7 个文件。
+- `comparison/report.md` 逐轮引用包内真实前后图路径与相关评分项得分；快照打包保留真实 mtime。
+- `rubric.json` 的 `verification.method` 改为 `human`/`automatic`/`mixed` 枚举，原说明移入 `verification.steps`；评分项与权重未变，版本记为 v1.2。
 
 ## 交付
 
 - **完整加密包**：[GitHub Releases](https://github.com/PikachuGits/blender-016-community-bakery/releases/latest) 中的 `ch_blender_3468.7z`
 - 包根目录：`ch_blender_3468/`
-- 大小：约 435 MiB（456,602,930 字节），单卷，远低于 1.9 GB 上限
+- 大小：约 440 MiB（461,174,050 字节），单卷，远低于 1.9 GB 上限
 - 加密：7z AES-256，同时加密文件名（`-mhe=on`）
-- 卷 SHA-256：`55c135fcda5f601d81451a30bfbc926757dc03e04ef3eac2082c39b9ccceb9cc`
+- 卷 SHA-256：`0e0ef9c5a8179a443e991d2ca4f6f982f534e55b61b8cca48a714fba55e3f8ec`
 - 解压密码：以 age 公钥加密后的密文放在平台交付正文；本仓库和包内都没有明文密码
 
 ## 最终结果
@@ -26,7 +37,7 @@ ClawHunt 订单 3468 / 100-016 的交付仓库：室内 · 餐饮零售 · 社�
 .
 ├── solution.py                  # 最终 bpy 代码（从空场景重建）
 ├── prompt.md                    # 最初任务 Prompt（冻结）
-├── rubric.json                  # 评分标准 v1.1（冻结）
+├── rubric.json                  # 评分标准 v1.2（字段规范化）
 ├── user_prompt_rounds.jsonl     # 6 轮指导记录（原文/时间/快照/哈希）
 ├── guidance/                    # round_001…006.md 指导原文
 ├── comparison/
@@ -40,7 +51,7 @@ ClawHunt 订单 3468 / 100-016 的交付仓库：室内 · 餐饮零售 · 社�
 └── tests/                       # 仓库侧校验
 ```
 
-完整包（含 `baseline/`、`code_snapshots/`、`renders/`、`result.blend`、`execution.log`、`conversation/` 可见版、`FINAL_SHA256SUMS`）在 Release 的加密 7z 中；本仓库只保留可公开的源文件与报告。
+完整包（含 `baseline/`、`code_snapshots/`、`renders/`、`result.blend`、`execution.log`、`conversation/` 原始 rollout、`FINAL_SHA256SUMS`）在 Release 的加密 7z 中；本仓库只保留可公开的源文件与报告。
 
 ## 复跑
 
@@ -77,4 +88,4 @@ ClawHunt 订单 3468 / 100-016 的交付仓库：室内 · 餐饮零售 · 社�
 ## 说明
 
 - 样本按订单要求只通过平台交付给委托方，不另行公开或转售；本仓库只承载可公开的源文件与加密 Release。
-- 评分是 AI 助手按冻结 rubric v1.1 的自评，评分者为 Doubao（字节跳动 AI 助手）；指导由用户本人撰写。
+- 评分是 AI 助手按冻结 rubric v1.2 的自评，评分者为 Doubao（字节跳动 AI 助手）；指导由用户本人撰写。

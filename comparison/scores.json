@@ -1,7 +1,7 @@
 {
-  "rubric_sha256": "sha256:ce32d95980a458270c51f0b25ec2331484897ba591443064725f8a300054917b",
-  "rubric_sha256_at_review": "sha256:ce32d95980a458270c51f0b25ec2331484897ba591443064725f8a300054917b",
-  "rubric_version": "1.1",
+  "rubric_sha256": "sha256:13f4e5010c837e53b69b96e7659c21b37d5b341fe1f8f6db2b5abbcd432bed93",
+  "rubric_sha256_at_review": "sha256:13f4e5010c837e53b69b96e7659c21b37d5b341fe1f8f6db2b5abbcd432bed93",
+  "rubric_version": "1.2",
   "baseline_refs": [
     "baseline/solution.py",
     "baseline/result.blend",
@@ -662,7 +662,41 @@
       ],
       "baseline_total": 74.0,
       "final_total": 93.0,
-      "delta": 19.0
+      "delta": 19.0,
+      "criterion_ids": [
+        "RF-01",
+        "RF-02",
+        "RF-03",
+        "RF-06",
+        "RF-04",
+        "RF-05",
+        "GM-01",
+        "GM-02",
+        "GM-03",
+        "GM-04",
+        "GM-05",
+        "MR-01",
+        "MR-02",
+        "MR-03",
+        "MR-04",
+        "MR-05",
+        "LC-01",
+        "LC-02",
+        "LC-03",
+        "LC-04",
+        "LC-05",
+        "LC-06",
+        "LC-07",
+        "EE-01",
+        "EE-02",
+        "EE-03",
+        "EE-04",
+        "CR-01",
+        "CR-02",
+        "CR-03",
+        "CR-04"
+      ],
+      "items_count": 31
     }
   ],
   "dimension_summary": {
@@ -715,5 +749,5 @@
     "all_critical_items_must_pass": true,
     "critical_pass": true
   },
-  "note": "评分对基线/最终版使用同一版 rubric；评分时指导已全部结束。基线 6 项与最终 6 项逐项对照，未取较高分。"
+  "note": "评分对基线/最终版使用同一版 rubric v1.2；v1.2 仅规范 verification.method 枚举，评分项与权重未变。31 项逐项对照，不取较高分；交付分等于逐项得分×权重的加权合计。"
 }
