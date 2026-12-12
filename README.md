@@ -7,7 +7,7 @@ ClawHunt 订单 3468 / 100-016 的交付仓库（第 2 版返修）：室内 · 
 平台对第 1 次交付给出 `rework_requested`，共 10 条数据/格式/证据问题；场景、三张 4K 渲染和 6 轮指导本身已被认可，本版不重做场景，只修交付数据：
 
 - 交付正文下载区只列加密分卷 Release 直链；哈希区每卷一个 SHA-256；场景签名另置，不再混入下载/哈希区。
-- `comparison/scores.json` 按 rubric 31 项完整评分，补齐 CR-01～CR-04，加权总分复算为 74.00 → 93.00。
+- `comparison/scores.json` 按 rubric 31 项完整评分（第 1 版已含 CR-01～CR-04）；本版补评分项编号清单与 Rubric 哈希引用，加权总分为 74.00 → 93.00，未变。
 - `metadata.json` 规范 `blender_version`（字符串 `5.0.0`）、`scene_type`（`indoor`）、`human_intervention`（布尔 `true`），补 `baseline.captured_at`，并把 `qc.json` 纳入 `file_hashes`/`FINAL_SHA256SUMS`。
 - `conversation/` 改为未经改写的 4 个 Codex 原始 rollout；每轮 `code_files`/`snapshot_artifacts` 登记快照全部 7 个文件。
 - `comparison/report.md` 逐轮引用包内真实前后图路径与相关评分项得分；快照打包保留真实 mtime。
